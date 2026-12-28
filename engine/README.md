@@ -1,4 +1,5 @@
 # How an episode is made
+Read QUALITY.md first. Episode 002 is the technical base from now on.
 Copy an episode folder to a working folder outside the repo, run `setup.sh` there, then:
 1. `python3 voice.py`: narration (Kokoro, voice bm_george, speed 1.08). Edit the script lines here.
 2. `python3 tl.py`: scene and subtitle timing.
