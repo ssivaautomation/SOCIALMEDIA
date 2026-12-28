@@ -15,6 +15,8 @@ Aim: a cinematic science documentary. One excellent video beats ten ordinary one
   - Each option uses a different idea: countdown, shocking statement, before and after.
   - Must be true to the video, and readable at 135 px wide. Look at it at that size before sending.
   - Put the chosen cover in the first 3 frames of the video, because the apps often take the cover from there. Keep the sound timing unchanged.
+  - **Mandatory for every video, Short and long (Ssiva, 29 Dec 2026).** Do not send a video for approval without three covers that meet these rules. Long 16:9 videos use the same style at 1280x720, sent as separate thumbnails and not placed in the video.
+  - Hook test: would a stranger stop scrolling and need the answer? If not, redo it. Change the scene, pose, colours and words every time, so covers share a style but never look copied.
 - **Ending:** a line that echoes the hook so the video loops.
 
 Score out of 100 before asking for approval: thumbnail 15, hook 20, narration 15, music and sound 15, visuals 15, story 10, captions 5, technical 5. Below 85, fix the weakest part first. This is an estimate, not a prediction of views. Claude cannot hear audio, so say so.
