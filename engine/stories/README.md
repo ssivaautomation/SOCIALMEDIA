@@ -1,9 +1,13 @@
 # Serial stories (current format)
-Each full movie is 8 to 10 minutes at most, told in parts of about 1 minute, 9:16, 1080x1920, 30 fps. Every part ends with a question and a "PART N COMING SOON" card.
-Copy the newest part's folder to a working folder, run engine/setup.sh there, then:
-1. `voice.py`: script lines. Narrator (N), Anna on the phone (P), Anna at the door (D), both (B). Keep these voice blends the same in every part.
-2. `tl.py`: timing and captions. 3. `r.py still 1 5 9`: preview to sheet.jpg. Always look first.
-4. `a.py`: score, effects, voice treatment and subs.srt. It prints how far each line is above the background: keep 9 dB or more.
-5. `r.py seg A B p1.mp4` in three background chunks, concat, cover over the first 3 frames, then audio with `volume=+4dB,alimiter=limit=0.84:attack=4:release=80:level=false` (about -14 LUFS), x264 5800k. Keep under 50 MB.
-6. `cov.py`: three covers. Style: one scary image with a person in it and 2 to 4 huge words.
-What works: darkness, one warm light, the peephole view, the red coat, the 3:03 clock, blue for the phone and red for the door. Keep Anna's hair, coat and hallway identical. Bring new shots and a new scare to every part.
+Parts of about 1 minute, 9:16, 1080x1920, 30 fps, whole story at most 8 to 10 minutes. Newest base: `303am/part-1-v2`.
+## Make a part (reuse the kit, do not build new tools)
+1. In a working folder /home/claude/pN: copy the newest part's folder. Run `engine/setup.sh` there (Earth images core.py loads), then `engine/kit/setup.sh`; link `k.onnx` to kit/k32.onnx and `v.bin` to kit/v.bin.
+2. `voice.py`: edit the lines only, keep the voices. Then `tl.py`.
+3. `OUT=$PWD/img python3 /home/claude/kit/shots.py far,scare,...`: realistic Anna stills. Start this in the background first: 2 to 4 minutes each. Set peep/close/happy arguments (distance, tilt, expression, lamp) for new shots; stills are animated in r.py with hole() and face().
+4. `r.py`: change the shots. `python3 r.py still ...` for ONE preview sheet. 5. `a.py`: the score uses P/M/X from orch.py; it prints how far each line sits above the bed: keep 9 dB.
+6. `cov.py`, then `build.sh OUT.mp4` does everything else and writes chk.jpg.
+## Standard
+- Hook: the scariest line is spoken in the first 1.5 seconds, over a real face, in huge words, with an orchestra hit on frame one, then knocks. No greeting, no slow opening.
+- Cover: always the realistic Anna (or another realistic person), face close, one eye visible, 2 to 4 huge words.
+- Voices: narrator and Anna exactly as in voice.py. Music: real recorded orchestra, tender piano for love, near silence before a scare.
+- The red coat, dark hair, hallway, 3:03 clock, blue for the phone and red for the door stay the same.
