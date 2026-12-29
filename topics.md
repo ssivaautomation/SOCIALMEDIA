@@ -1,7 +1,7 @@
 # Current format: serial stories
 | Story | Part | Status |
 |---|---|---|
-| 3:03 AM | 1 | Posted to TikTok 2026-12-29. YouTube due 2026-12-31 at 07:00 Perth (that upload slot is taken, handled in another chat) |
+| 3:03 AM | 1 | Posted to TikTok 2026-12-29 (old version). YouTube due 2026-12-31 at 07:00 Perth with the v2 video (that upload slot is taken, handled in another chat) |
 | 3:03 AM | 2 | Next |
 
 # Older "What if" topics (paused)
