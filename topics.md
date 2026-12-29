@@ -9,7 +9,7 @@
 |---|---|---|
 | 001 | What if Earth stopped spinning for 5 seconds? | Posted 2026-12-28 to TikTok and https://www.youtube.com/watch?v=piSBR9Ottxw |
 | 002 | What if the Sun suddenly disappeared? | Posted 2026-12-29 to TikTok and https://www.youtube.com/watch?v=ILc3pGjiJHQ |
-| 003 | What if humans never needed sleep? | Approved. TikTok only, due 2026-12-30 at 07:00 Perth: post it there that morning even though the YouTube slot is used. YouTube: held as a spare, do not upload or schedule it |
+| 003 | What if humans never needed sleep? | Posted to TikTok 2026-12-30. YouTube: held as a spare, do not upload or schedule it |
 | 004 | What if Earth had two moons? | |
 | 005 | What if everyone disappeared except you? | |
 | 006 | What if dinosaurs never went extinct? | |
