@@ -18,4 +18,3 @@
 | 005 | WHERE IS EVERYONE? | One person alone on an empty city road |
 | 006 | THEY NEVER LEFT | A child facing a huge dinosaur between buildings |
 | 007 | DON'T LET GO | A parent holding a child's hand as they float upwards |
-| S01 | The sea just disappeared (first-person "Would You Survive?" sample) | Posted to TikTok 2026-12-29; YouTube due 2026-12-31 18:30 Perth, this slot is taken (handled in another chat) |
