@@ -8,6 +8,7 @@
 | 005 | What if everyone disappeared except you? | |
 | 006 | What if dinosaurs never went extinct? | |
 | 007 | What if gravity switched off for 10 seconds? | |
+| S01 | The sea just disappeared (first-person "Would You Survive?" sample) | Posted to TikTok 2026-12-29; YouTube due 2026-12-31 18:30 Perth, this slot is taken (handled in another chat) |
 
 ## Cover hook ideas (starting points: use only if the finished script supports them)
 | No. | Words | Scene |
@@ -17,3 +18,4 @@
 | 005 | WHERE IS EVERYONE? | One person alone on an empty city road |
 | 006 | THEY NEVER LEFT | A child facing a huge dinosaur between buildings |
 | 007 | DON'T LET GO | A parent holding a child's hand as they float upwards |
+| S01 | The sea just disappeared (first-person "Would You Survive?" sample) | Posted to TikTok 2026-12-29; YouTube due 2026-12-31 18:30 Perth, this slot is taken (handled in another chat) |
