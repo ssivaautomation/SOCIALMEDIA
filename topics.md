@@ -1,14 +1,20 @@
-# Topics
+# Current format: serial stories
+| Story | Part | Status |
+|---|---|---|
+| 3:03 AM | 1 | Posted to TikTok 2026-12-29. YouTube due 2026-12-30 at 16:05 Perth (slot taken, handled in another chat) |
+| 3:03 AM | 2 | Next |
+
+# Older "What if" topics (paused)
 | No. | Topic | Status |
 |---|---|---|
 | 001 | What if Earth stopped spinning for 5 seconds? | Posted 2026-12-28 to TikTok and https://www.youtube.com/watch?v=piSBR9Ottxw |
 | 002 | What if the Sun suddenly disappeared? | Posted 2026-12-29 to TikTok and https://www.youtube.com/watch?v=ILc3pGjiJHQ |
-| 003 | What if humans never needed sleep? | Approved. Due 2026-12-30 18:30 Perth, TikTok and YouTube (not posted yet) |
+| 003 | What if humans never needed sleep? | Approved. TikTok due 2026-12-30 at 16:05 Perth. YouTube held as a spare (not posted yet) |
 | 004 | What if Earth had two moons? | |
 | 005 | What if everyone disappeared except you? | |
 | 006 | What if dinosaurs never went extinct? | |
 | 007 | What if gravity switched off for 10 seconds? | |
-| S01 | The sea just disappeared (first-person "Would You Survive?" sample) | Posted to TikTok 2026-12-29; YouTube due 2026-12-31 18:30 Perth, this slot is taken (handled in another chat) |
+| S01 | The sea just disappeared (first-person "Would You Survive?" sample) | Posted to TikTok 2026-12-29; YouTube held as an approved spare: goes out 2026-12-31 at 16:05 Perth only if no story part is due (handled in another chat) |
 
 ## Cover hook ideas (starting points: use only if the finished script supports them)
 | No. | Words | Scene |
