@@ -11,3 +11,4 @@ Parts of about 1 minute, 9:16, 1080x1920, 30 fps, whole story at most 8 to 10 mi
 - Cover: always the realistic Anna (or another realistic person), face close, one eye visible, 2 to 4 huge words.
 - Voices: narrator and Anna exactly as in voice.py. Music: real recorded orchestra, tender piano for love, near silence before a scare.
 - The red coat, dark hair, hallway, 3:03 clock, blue for the phone and red for the door stay the same.
+- From part 2 on, new stills are in the part's own `shots.py` (it imports the kit): run it from the working folder. Close faces take 7 to 12 minutes each, peephole shots 2 to 3.
