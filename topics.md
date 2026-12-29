@@ -19,7 +19,7 @@
 ## Cover hook ideas (starting points: use only if the finished script supports them)
 | No. | Words | Scene |
 |---|---|---|
-| 003 | What if humans never needed sleep? | Approved. TikTok only, due 2026-12-30 at 07:00 Perth: post it there that morning even though the YouTube slot is used. YouTube: held as a spare, do not upload or schedule it |
+| 003 | NEVER SLEEP AGAIN | One person awake at a window, a whole city lit up at 3 am |
 | 004 | TWO MOONS. ONE PROBLEM. | A family on a beach, two giant moons, the sea pulling back |
 | 005 | WHERE IS EVERYONE? | One person alone on an empty city road |
 | 006 | THEY NEVER LEFT | A child facing a huge dinosaur between buildings |
