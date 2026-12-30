@@ -59,6 +59,7 @@ Read from YouTube itself: exact upload time, views and length. 145 Shorts found 
 | 2026-12-30 | sci fi short | sci fi short horror movie; sci fi short horror; sci fi horror |
 | 2026-12-30 | scary story part | scary story part 2; part 1; part 3; part 4; part 5 |
 | 2026-12-30 | what happens if | what happens if you don't...; what if this happens; what happens in 2028 |
+| 2026-12-31 | (Chrome not connected, so nothing typed: used the 30 December suggestions) | Part 4 uses: scary story part 4 (main), short horror, plot twist |
 
 TikTok baseline, 22 to 28 December 2026 (TikTok Studio): 500 video views, 5 profile views, 0 shares. For You 98.6%, profile 1.4%, Search 0%. No search queries yet. Creative Center, United States, last 7 days: #christmaseve, #christmashaul, #clinteastwood. None fits us.
 
@@ -85,3 +86,4 @@ Early signs (small numbers, test again):
 
 ## Trend log
 - 2026-12-30. Rising: story videos. In one week's TikTok sample #storytime had 171 million views and #aistory 40 million; the top 25 included a horror story. On Shorts, babies and pets led the top 25. Why: a clear story at once. We use: speak the problem in the first line, like someone telling a true story. Source: ScrollSonar on dev.to, sample of 21 December 2026 (one week, one company's own data). This week's fastest hashtags were mostly New Year, Christmas and fan events: none fits us.
+- 2026-12-31. Rising: mystery and curiosity openings. In a snapshot of 27 December 2026, 46.6% of 7,172 TikToks with a curiosity or mystery hook did well, and 43.3% of 2,769 with a cliffhanger. Why: people stay for the answer. We use: the first line is an impossible sentence ("This is my funeral") and the photo changes the second time it is shown. Source: virlo.ai, week of 21 December 2026 (its own score). Horror and hashtags: no reliable data this week.
