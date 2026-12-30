@@ -3,7 +3,8 @@
 |---|---|---|
 | 3:03 AM | 1 | Posted to TikTok 2026-12-29 (old version) and 2026-12-30 (v2). On YouTube: the owner uploaded it by hand on 2026-12-30 |
 | 3:03 AM | 2 | Posted to TikTok 2026-12-30. On YouTube: the owner uploaded it by hand on 2026-12-30, so the YouTube slot for 2026-12-31 at 07:00 is FREE: Part 3 goes to TikTok AND YouTube on 2026-12-31 at 07:00 |
-| 3:03 AM | 3 | Being made (started 2026-12-30 10:40 Perth) |
+| 3:03 AM | 3 | Made 2026-12-30. TikTok due 2026-12-31 at 07:00 Perth. YouTube due 2027-01-01 at 07:00 Perth |
+| 3:03 AM | 4 | Next |
 
 # Older "What if" topics (paused)
 | No. | Topic | Status |

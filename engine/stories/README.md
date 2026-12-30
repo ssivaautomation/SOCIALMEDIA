@@ -1,5 +1,5 @@
 # Serial stories (current format)
-Parts of about 1 minute, 9:16, 1080x1920, 30 fps, whole story at most 8 to 10 minutes. Newest base: `303am/part-2`.
+Parts of about 1 minute, 9:16, 1080x1920, 30 fps, whole story at most 8 to 10 minutes. Newest base: `303am/part-3`.
 ## Make a part (reuse the kit, do not build new tools)
 1. In a working folder /home/claude/pN: copy the newest part's folder. Run `engine/setup.sh` there (Earth images core.py loads), then `engine/kit/setup.sh`; voices come from kit/tts (vox.py).
 2. `voice.py`: edit the lines only, keep the voices. Then `tl.py`.
@@ -13,3 +13,5 @@ Parts of about 1 minute, 9:16, 1080x1920, 30 fps, whole story at most 8 to 10 mi
 - Voices: the cast in part-2/voice.py (chosen by the owner). Narrator slow and heavy, with pauses. Music: real recorded orchestra, tender piano for love, near silence before a scare.
 - The red coat, dark hair, hallway, 3:03 clock, blue for the phone and red for the door stay the same.
 - From part 2 on, new stills are in the part's own `shots.py` (it imports the kit): run it from the working folder. Close faces take 7 to 12 minutes each, peephole shots 2 to 3.
+- Part 3 adds to r.py: feed() + ui() + box() (door camera view with a detection box) and card() (face recognised card). In its shots.py, lit() is the close face with any lights. Run kit/setup.sh from the repo, not from /home/claude/kit.
+- Story fact from part 3: the door camera recognised Anna and said her last visit was 1 YEAR AGO; Anna on the phone said "Don't ask me that".
