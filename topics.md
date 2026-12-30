@@ -3,8 +3,27 @@
 |---|---|---|
 | 3:03 AM | 1 | Posted to TikTok 2026-12-29 (old version) and 2026-12-30 (v2). On YouTube: the owner uploaded it by hand on 2026-12-30 |
 | 3:03 AM | 2 | Posted to TikTok 2026-12-30. On YouTube: the owner uploaded it by hand on 2026-12-30, so the YouTube slot for 2026-12-31 at 07:00 is FREE: Part 3 goes to TikTok AND YouTube on 2026-12-31 at 07:00 |
-| 3:03 AM | 3 | Made 2026-12-30. TikTok due 2026-12-31 at 07:00 Perth. YouTube due 2027-01-01 at 07:00 Perth |
+| 3:03 AM | 3 | Made 2026-12-30. TikTok due 2026-12-31 at 07:00 Perth. YouTube due 2026-12-31 at 07:04 Perth (the owner uploaded part 2 by hand, so the slot was free) |
 | 3:03 AM | 4 | Next |
+
+# Daily "What happens if" shorts (TikTok only, 4 pm Perth, about 30 seconds)
+A separate daily job. These never use YouTube and never take the movie's 7 am slot.
+| No. | Topic | Status |
+|---|---|---|
+| W01 | What happens if you fall into a hole through the whole Earth? | Next |
+| W02 | What happens if the Moon disappears tonight? | |
+| W03 | What happens if you don't sleep for 3 days? | |
+| W04 | What happens if lightning hits your plane? | |
+| W05 | What happens if you stand on Mars without a suit? | |
+| W06 | What happens if the internet stops for one week? | |
+| W07 | What happens if you shrink to the size of an ant? | |
+| W08 | What happens if gravity stops for 10 seconds? | |
+| W09 | What happens if you fall into a black hole? | |
+| W10 | What happens if you never see the Sun for a year? | |
+| W11 | What happens if Earth gets a second moon? | |
+| W12 | What happens if everyone disappears except you? | |
+| W13 | What happens if the oceans freeze overnight? | |
+| W14 | What happens if you could hear every sound for a day? | |
 
 # Older "What if" topics (paused)
 | No. | Topic | Status |
