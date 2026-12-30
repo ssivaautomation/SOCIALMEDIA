@@ -1,5 +1,5 @@
 # Strange Morrow Films: growth rules for every video (the owner's standing rules, 30 December 2026)
-Both daily jobs read this file at the start of every run. It never changes the film's plot, cast, voices, length, video standard or posting times.
+Both daily jobs read this file at the start of every run. It never changes the film's plot, cast, voices, video standard or posting times. Film parts are about 35 seconds from part 4 on (his choice).
 
 ## 1. Before making (at most 3 searches and 2 page reads)
 - Look for what is rising THIS WEEK on YouTube Shorts, TikTok and Google Trends in our kind of video: suspense, horror, storytime, "what if", space, science. Useful pages: scrollsonar.com/trends/tiktok, tokchart.com/tiktok-trending-hashtags, and a search for news from the last 7 days.

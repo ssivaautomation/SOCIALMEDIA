@@ -1,5 +1,5 @@
 # Serial stories (current format)
-Parts of about 1 minute, 9:16, 1080x1920, 30 fps, whole story at most 8 to 10 minutes. Newest base: `303am/part-3`.
+Parts of about 35 seconds from part 4 on (the owner chose this on 30 December 2026; parts 1 to 3 were about 53), 9:16, 1080x1920, 30 fps, whole story at most 8 to 10 minutes. Newest base: `303am/part-3`.
 ## Make a part (reuse the kit, do not build new tools)
 1. In a working folder /home/claude/pN: copy the newest part's folder. Run `engine/setup.sh` there (Earth images core.py loads), then `engine/kit/setup.sh`; voices come from kit/tts (vox.py).
 2. `voice.py`: edit the lines only, keep the voices. Then `tl.py`.
