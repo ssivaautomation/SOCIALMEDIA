@@ -2,7 +2,7 @@
 | Story | Part | Status |
 |---|---|---|
 | 3:03 AM | 1 | Posted to TikTok 2026-12-29 (old version) and 2026-12-30 (v2). On YouTube: the owner uploaded it by hand on 2026-12-30 |
-| 3:03 AM | 2 | Approved. YouTube due 2026-12-30 at 16:05 Perth (this uses the upload window that includes 2026-12-31 07:00; the next free YouTube 7 am is 2027-01-01). Handled in another chat, do not make or post it elsewhere |
+| 3:03 AM | 2 | Posted to TikTok 2026-12-30. YouTube due 2026-12-30 at 16:05 Perth (this uses the upload window that includes 2026-12-31 07:00; the next free YouTube 7 am is 2027-01-01). Handled in another chat, do not make or post it elsewhere |
 | 3:03 AM | 3 | Next |
 
 # Older "What if" topics (paused)
