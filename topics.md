@@ -5,7 +5,7 @@ Growth rules for every video: read engine/GROWTH.md first.
 |---|---|---|
 | 3:03 AM | 1 | Posted to TikTok 2026-12-29 (old version) and 2026-12-30 (v2). On YouTube: the owner uploaded it by hand on 2026-12-30 |
 | 3:03 AM | 2 | Posted to TikTok 2026-12-30. On YouTube: the owner uploaded it by hand on 2026-12-30, so the YouTube slot for 2026-12-31 at 07:00 is FREE: Part 3 goes to TikTok AND YouTube on 2026-12-31 at 07:00 |
-| 3:03 AM | 3 | Made 2026-12-30. TikTok due 2026-12-31 at 07:00 Perth. YouTube: the owner scheduled it himself in YouTube for 2027-01-01 at 07:00 Perth, do NOT upload it. So YouTube runs one day behind TikTok: part 4 goes to YouTube on 2027-01-02 at 07:04, part 5 on 2027-01-03, and so on (one part a day) |
+| 3:03 AM | 3 | Made 2026-12-30. TikTok due 2026-12-31 at 07:00 Perth (posted by another chat with a new caption, do not post it elsewhere). YouTube: the owner scheduled it himself in YouTube for 2027-01-01 at 07:00 Perth, do NOT upload it. So YouTube runs one day behind TikTok: part 4 goes to YouTube on 2027-01-02 at 07:04, part 5 on 2027-01-03, and so on (one part a day) |
 | 3:03 AM | 4 | Next |
 
 # Daily "What happens if" shorts (TikTok only, 6 pm Perth, about 30 seconds)
