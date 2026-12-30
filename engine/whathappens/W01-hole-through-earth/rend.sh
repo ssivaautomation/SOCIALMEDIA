@@ -1,0 +1,1 @@
+N=$(python3 -c "from tl import END;print(round(END*30))"); K=$(((N+159)/160)); for k in $(seq 0 $((K-1))); do B=$(((k+1)*160)); [ $B -gt $N ] && B=$N; [ -f q$k.mp4 ] || python3 r.py seg $((k*160)) $B q$k.mp4; done; echo DONE > rend.done

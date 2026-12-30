@@ -15,7 +15,7 @@ void tun(float*o,int w,int h,float t,const float*P){float cr=cosf(P[5]),sr=sinf(
 for(int j=0;j<h;j++)for(int i=0;i<w;i++){float a=(i+.5f-w*.5f)/(w*.5f),b=(j+.5f-h*.5f)/(w*.5f),u=a*cr-b*sr,q=a*sr+b*cr;float dx=u/P[6]+P[3],dy=q/P[6]+P[4],l=1/sqrtf(dx*dx+dy*dy+1);dx*=l;dy*=l;float dz=l;V c=v(0,0,0);float x=P[0],y=P[1],z=0,sun=P[13];int inside=1;
  if(H>0){float s=H/dz;x+=dx*s;y+=dy*s;z=H;float r=sqrtf(x*x+y*y),an=atan2f(y,x),R=1.02f+.16f*(fb(cosf(an)*3,sinf(an)*3,2,4)-.5f)*2;
   if(r>R){inside=0;float g=fb(x*1.7f,y*1.7f,3,6),g2=fb(x*14,y*14,9,4),e=fb(x*1.7f+.03f,y*1.7f+.03f,3,6);float d=ss(1.0f,2.0f,r-R+.9f*g);
-   V gr=v(.05f+.12f*g2,.12f+.20f*g2,.02f+.05f*g2),so=v(.20f+.2f*g2,.12f+.13f*g2,.07f+.07f*g2);float big=fb(x*.18f,y*.18f,5,4);gr.x+=.10f*big;gr.y+=.05f*big;
+   V gr=v(.05f+.12f*g2,.12f+.20f*g2,.02f+.05f*g2),so=v(.20f+.2f*g2,.12f+.13f*g2,.07f+.07f*g2);if(P[14]>0){float q=.70f+.30f*g2;gr=v(.62f*q,.72f*q,.86f*q);so=v(.30f+.2f*g2,.34f+.2f*g2,.42f+.2f*g2);}float big=P[14]>0?0:fb(x*.18f,y*.18f,5,4);gr.x+=.10f*big;gr.y+=.05f*big;
    c=v(mixf(so.x,gr.x,d),mixf(so.y,gr.y,d),mixf(so.z,gr.z,d));float cr_=fabsf(sinf(an*5.5f+2.5f*fb(x*2,y*2,1,4)*2))/(.03f+.02f/r)*r*.30f;float ck=(1-cl(cr_*.35f))*(1-ss(1.2f,2.6f,r));c.x*=1-.8f*ck;c.y*=1-.8f*ck;c.z*=1-.8f*ck;
    float li=1.15f+5.0f*(g-e);li*=mixf(.45f,1,ss(0,.22f,r-R));c.x*=li*sun*1.15f;c.y*=li*sun*1.05f;c.z*=li*sun*.9f;}}
  if(inside){float s=0,wz=0;int hit=0,ex=0;float x0=x,y0=y;for(int k=0;k<34;k++){float X=x0+dx*s,Y=y0+dy*s,Z=dz*s;if(P[8]>0&&Z>P[8]){ex=1;break;}if(s>60)break;float d=rad(X,Y,Z+P[2],st,k<12?2:4)-sqrtf(X*X+Y*Y);if(d<.004f*(1+s)){hit=1;break;}float sl=sqrtf(dx*dx+dy*dy)+.02f;s+=fminf(d/sl*.75f,3);}
