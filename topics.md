@@ -11,7 +11,7 @@ A separate daily job. These never use YouTube and never take the movie's 7 am sl
 NEVER REPEAT a topic. Already done, so do not make these or anything close to them: Earth stops spinning; the Sun disappears; living without sleep; the sea disappears (tsunami). Also skip every topic marked Posted below. If the next topic is too close to a finished one, replace it with a new one.
 | No. | Topic | Status |
 |---|---|---|
-| W01 | What happens if you fall into a hole through the whole Earth? | Next |
+| W01 | What happens if you fall into a hole through the whole Earth? | Being made 2026-12-30 (Perth) |
 | W02 | What happens if the Moon disappears tonight? | |
 | W03 | What happens if you fall from the edge of space? | |
 | W04 | What happens if lightning hits your plane? | |
