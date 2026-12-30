@@ -8,4 +8,6 @@ B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 [ -d mpfb2 ] || { git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2; }
 ln -sfn $K/mpfb2/src/mpfb ext/user_default/mpfb
 [ -d VSCO-2-CE ] || { git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/sgossner/VSCO-2-CE; (cd VSCO-2-CE; git sparse-checkout set --no-cone "/Strings/Cello Section/susvib" "/Strings/Cello Section/trem" "/Strings/Cello Section/spic" "/Strings/Solo Contrabass/SusVib" "/Strings/Solo Contrabass/Trem" "/Strings/Solo Contrabass/Spic" "/Strings/Viola Section/susvib" "/Strings/Viola Section/trem" "/Strings/Violin Section/Trem" "/Strings/Violin Section/susVib" "/Strings/Solo Violin/Arco Vib" "/Percussion" "/Brass/OldTrombone/Sustain" "/Brass/F Horn/sus" "/Brass/Tuba/sus" "/Keys/Upright Nr1"; git checkout -q); }
+mkdir -p tts; cp $D/st.py $D/vox.py tts/; pip install --break-system-packages -q sherpa-onnx
+[ -d tts/sherpa-onnx-supertonic-3-tts-int8-2026-05-11 ] || curl -fsSL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C tts
 echo KIT READY

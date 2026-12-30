@@ -127,11 +127,11 @@ def both(t,z,L=1.):
     a=im('duo');k=a.shape[1]/W/z;d=(xx-540)*k;top=yy<900;y0=np.where(top,470,1290);sx=np.where(top,a.shape[1]/2+d,a.shape[1]/2-d);o=cv2.remap(a,np.float32(sx),np.float32((yy-y0)*k+a.shape[0]*.44),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE);o*=np.where(top[...,None],TB,TR);o+=np.exp(-np.abs(yy-900)/5)[...,None]*.7;return film(o*L*1.2,int(t*FPS),.25)
 s_=lambda k:S[k][0];e_=lambda k:S[k][1]
 KH=[e_('h1')+x for x in(.22,.44,.66)]
-C0=KH[0]-.06;C1=s_('a1')-.10;C2=wt('and','a1')-.10;C3=s_('a2')-.22;C4=s_('a3')-.22;C5=wt('what','a3')-.12;C6=s_('a4')-.25;C7=s_('a5')-.35;C8=s_('a6')-.25;C9=s_('a7')-.35;C10=s_('b5')-.12;C11=s_('b6')-.35;C12=s_('b7')-.35;C13=s_('b8')-.30;C14=s_('c1')-.60;C15=e_('c2')+.30;C16=s_('s1')-.10;C17=e_('s1')+.45;C18=wt('open','d1')-.12;C19=wt('look','d1')-.12;C20=VO+.05
+C0=KH[0]-.06;C1=s_('a1')-.10;C2=wt('and','a1')-.10;C3=s_('a2')-.22;C4=s_('a3n')-.22;C5=wt('what','a3')-.12;C6=s_('a4')-.25;C7=s_('a5')-.35;C8=s_('a6')-.25;C9=s_('a7')-.35;C10=s_('b5')-.12;C11=s_('b6')-.35;C12=s_('b7')-.35;C13=s_('b8')-.30;C14=s_('c1')-.60;C15=e_('c2')+.30;C16=s_('s1')-.10;C17=e_('s1')+.45;C18=wt('open','d1')-.12;C19=wt('look','d1')-.12;C20=VO+.05
 B1=(C15+.32,C15+.98);B2=(C15+1.10,C15+1.62)
 KN0=[wt('knocking','a1')+x for x in(-.02,.22,.46)];KN=[e_('a4')+x for x in(.22,.52)];KE=[C20+x for x in(2.6,2.85,3.1)]
 CUT=[C0,C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,B1[0],B2[0],C16,C17,C18,C19,C20]
-NM={'N':('FFFFFF','FFD21F'),'P':('BFE0FF','6FBBFF'),'D':('FFC2B8','FF4B2B'),'B':('FFFFFF','FF4B2B')}
+NM={'N':('FFFFFF','FFD21F'),'P':('BFE0FF','6FBBFF'),'D':('FFC2B8','FF4B2B'),'M':('D6FFD9','5FE38A'),'B':('FFFFFF','FF4B2B')}
 def caps(c,t):
     for i,ch in enumerate(CH):
         nx=CH[i+1][0][0] if i+1<len(CH) else END
@@ -139,7 +139,7 @@ def caps(c,t):
         if ch[0][3] in('a1','h1','a2','s1'):return
         who=WHO[ch[0][3]];base,act=NM[who];ws=[w[2].upper().rstrip(',') for w in ch];sz=108;c.select_font_face('Anton');c.set_font_size(sz);wd=[c.text_extents(w)[4] for w in ws];sp=27;tot=sum(wd)+sp*(len(ws)-1);sc=min(1.15 if len(ws)<3 else 1,930/tot);k=.93+.07*back((t-ch[0][0]+.04)/.16)
         if who!='N':
-            lab={'P':'ANNA, ON THE PHONE','D':'ANNA, AT THE DOOR','B':'BOTH'}[who];col=act;pop(c);c.set_font_size(38);w=c.text_extents(lab)[4];rr(c,540-w/2-26,1216,w+52,62,31);c.set_source_rgba(*hx(col,.95));c.fill();c.move_to(540-w/2,1261);c.set_source_rgb(.03,.03,.05);c.show_text(lab)
+            lab={'P':'ANNA, ON THE PHONE','D':'ANNA, AT THE DOOR','M':'DANIEL','B':'BOTH'}[who];col=act;pop(c);c.set_font_size(38);w=c.text_extents(lab)[4];rr(c,540-w/2-26,1216,w+52,62,31);c.set_source_rgba(*hx(col,.95));c.fill();c.move_to(540-w/2,1261);c.set_source_rgb(.03,.03,.05);c.show_text(lab)
         c.save();c.translate(540,1400);c.scale(k*sc,k*sc);x=-tot/2;c.set_line_join(C.LINE_JOIN_ROUND);c.select_font_face('Anton');c.set_font_size(sz)
         for w,(a,b,*_),d in zip(ws,ch,wd):
             c.move_to(x,0);c.text_path(w);al=1 if t>a-.12 else .38;c.set_source_rgba(0,0,0,.92*al);c.set_line_width(14);c.stroke_preserve();c.set_source_rgba(*hx(act if a-.03<=t<b+.02 else base,al));c.fill();x+=d+sp
@@ -158,15 +158,15 @@ def frame(t):
     if t<C0:
         u=t;fr=face(t,1.02+.12*eo(u/1.6)+.03*u,(.15 if .16<u<.22 or .62<u<.66 else 1)*(1-.05*math.sin(u*37)),2*math.sin(u*31),2*math.sin(u*27))
         def ov(c):
-            g=C.LinearGradient(0,1040,0,1920);g.add_color_stop_rgba(0,0,0,0,0);g.add_color_stop_rgba(.45,0,0,0,.70);g.add_color_stop_rgba(1,0,0,0,.95);c.set_source(g);c.paint();m=wt('my','h1')-.05;ct_(c,"SHE'S WEARING",1345,180,'FFFFFF',k=1+.10*max(0,1-u/.12));u>m and ct_(c,'MY FACE',1610,290,'FF2E16',k=1+.18*max(0,1-(u-m)/.12))
+            g=C.LinearGradient(0,1040,0,1920);g.add_color_stop_rgba(0,0,0,0,0);g.add_color_stop_rgba(.45,0,0,0,.70);g.add_color_stop_rgba(1,0,0,0,.95);c.set_source(g);c.paint();m=wt('my','h1')-.05;ct_(c,"SHE'S WEARING",1290,180,'FFFFFF',k=1+.10*max(0,1-u/.12));u>m and ct_(c,'MY FACE',1610,290,'FF2E16',k=1+.18*max(0,1-(u-m)/.12))
         sh=10*math.exp(-u*7)
     elif t<C1:u=t-C0;a=h([.25,1.25,5.5+.3*u,.10,-.02,.50,.0,1.8,1,shake(t,KH)*1.6,0,0,0,0])*1.9;sh=kn(KH,26)
     elif t<C2:
         u=t-C1;a=h([b[0],1.6+b[1],3.6+u*.12,.05,-.10,.62,.45,1.1,1,0,0,0,0,0])
-        def ov(c):phone(c,550,1010-50*eo(u/.3),1.12,-.06,tm(),'call',t,.6);q=back(u/.2+.6);ct_(c,'YOUR WIFE IS',330,170,'FFFFFF',k=q);ct_(c,'ON THE PHONE',530,170,'6FBBFF',k=q)
+        def ov(c):phone(c,550,1010-50*eo(u/.3),1.12,-.06,tm(),'call',t,.6);q=back(u/.2+.6);ct_(c,'HIS WIFE IS',330,170,'FFFFFF',k=q);ct_(c,'ON THE PHONE',530,170,'6FBBFF',k=q)
     elif t<C3:
         u=t-C2;a=h([-.2,1.0,4.7+u*.2,-.06,-.02,.52,.12,1.55,1,shake(t,KN0)*1.3,0,0,.03,0])*1.2;sh=kn(KN0,14)
-        def ov(c):ct_(c,"AND SHE'S",330,170,'FFFFFF');(t>wt('knocking','a1')-.05) and ct_(c,'AT YOUR DOOR',530,170,'FF4B2B',k=back((t-wt('knocking','a1')+.05)/.18))
+        def ov(c):ct_(c,"AND SHE'S",330,170,'FFFFFF');(t>wt('knocking','a1')-.05) and ct_(c,'AT HIS DOOR',530,170,'FF4B2B',k=back((t-wt('knocking','a1')+.05)/.18))
     elif t<C4:
         u=t-C3;fr=half(t,1.0+.05*u,eo(u/.12)*(1-.05*math.sin(t*41)),26*ei((u-.7)/.9))
         def ov(c):

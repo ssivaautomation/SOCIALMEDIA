@@ -98,22 +98,20 @@ t=T(1.0);add(dry,C[19]+.6,bp(nz(1.0),700,3800)*(np.sin(2*np.pi*23*t)>.55)*env(1.
 fx=cv(fx,hallr,.22)+dry
 # ---- voices
 v=np.zeros((N,2));rms=lambda x:np.sqrt((x**2).mean())
-def load(i):a,sr=sf.read(i+'.wav');a=resample_poly(a,147,80);return a/np.sqrt((a[abs(a)>.02]**2).mean())
+def load(i):a,sr=sf.read(i+'.wav');return a/np.sqrt((a[abs(a)>.02]**2).mean())
 def lev(a):e=np.sqrt(uniform_filter1d(a**2,int(.012*R))+1e-9);return a*uniform_filter1d(np.where(e>.9,(.9/e)**.55,1),int(.02*R))
 def dees(a):h=bp(a,5200,9500);e=np.sqrt(uniform_filter1d(h**2,int(.006*R))+1e-9);return a-h*np.clip(1-(.16/np.maximum(e,.16)),0,.75)
-def nar(a):
-    a=hpf(a,62);a=a+.85*sosfiltfilt(butter(1,[80,170],'band',fs=R,output='sos'),a)-.22*sosfiltfilt(butter(1,[260,480],'band',fs=R,output='sos'),a)+.42*sosfiltfilt(butter(1,[2600,5200],'band',fs=R,output='sos'),a)+.15*hpf(a,9000)
-    a=lev(dees(a));a=np.tanh(a*1.35)/1.2;return lev(a)
+def nar(a):return lev(a)
 def breath(a,k):e=np.sqrt(uniform_filter1d(a**2,int(.02*R))+1e-9);return a+k*bp(rg.normal(size=len(a)),1800,7500)*e
-def ph(a):b=bp(breath(a,.35),330,3600,3);b=np.tanh(b*1.8)/1.3;return lev(b*1.45)+bp(rg.normal(size=len(a)),500,3200)*.025
+def ph(a):b=bp(breath(a,.12),330,3600,3);b=np.tanh(b*1.8)/1.3;return lev(b*1.45)+bp(rg.normal(size=len(a)),500,3200)*.025
 def dr(a):a=np.pad(a,(0,int(.5*R)));b=lpf(a,1150,2)*1.15+.10*bp(a,1500,3600);return lev(b*1.25)
-wet={'N':(room,.10),'P':(room,.10),'D':(hallr,.42)}
+wet={'N':(room,.09),'M':(room,.16),'P':(room,.10),'D':(hallr,.42)}
 for i,who,_,_,_ in V:
     a=load(i);j=S[i][0]
     for w in({'B':'PD'}.get(who,who)):
-        x={'N':nar,'P':ph,'D':dr}[w](a)
+        x={'N':nar,'M':nar,'P':ph,'D':dr}[w](a)
         if i=='s1':y=resample_poly(a,13,10);x=np.zeros(max(len(a),len(y)));x[:len(a)]+=a;x[:len(y)]+=.8*y;x=lev(np.tanh(x*1.5))*1.7
-        q=np.zeros((N,2));add(q,j+(.045 if who=='B' and w=='D' else 0),x,.115*{'N':1,'P':1.0,'D':1.08}[w]*(.78 if who=='B' else 1),{'N':0,'P':(-.12 if who!='B' else -.5),'D':(.10 if who!='B' else .5)}[w]);v+=cv(q,*wet[w])
+        q=np.zeros((N,2));add(q,j+(.045 if who=='B' and w=='D' else 0),x,.115*{'N':1.08,'M':1.0,'P':1.0,'D':1.08}[w]*(.78 if who=='B' else 1),{'N':0,'M':.06,'P':(-.12 if who!='B' else -.5),'D':(.10 if who!='B' else .5)}[w]);v+=cv(q,*wet[w])
 a_,b_=int(C[4]*R),int(C[14]*R);mu*=.072/rms(mu[a_:b_]);fx*=.050/rms(fx[a_:b_])
 act=uniform_filter1d(np.clip(uniform_filter1d(abs(v).max(1),int(.10*R))*28,0,1),int(.2*R));mu*=(1-.50*act)[:,None];fx*=(1-.42*act)[:,None]
 n=int(END*R)
@@ -128,5 +126,5 @@ fo=np.ones(n);fo[-int(.25*R):]=np.linspace(1,0,int(.25*R))
 for nm,b in(('narration',v),('music',mu),('effects',fx)):sf.write(f'stem_{nm}.wav',b[:n]*fo[:,None]*.9,R)
 sf.write('mix.wav',np.tanh((v+mu+fx)[:n]*1.1)*fo[:,None],R)
 ts=lambda t:f"{int(t//3600):02}:{int(t//60)%60:02}:{int(t%60):02},{int(t%1*1000):03}"
-LB={'N':'','P':'ANNA (PHONE): ','D':'ANNA (DOOR): ','B':'BOTH: '}
+LB={'N':'','M':'DANIEL: ','P':'ANNA (PHONE): ','D':'ANNA (DOOR): ','B':'BOTH: '}
 open('subs.srt','w').write('\n'.join(f"{i+1}\n{ts(c[0][0])} --> {ts(c[-1][1])}\n{LB[WHO[c[0][3]]]}{' '.join(w[2] for w in c)}\n" for i,c in enumerate(CH)))

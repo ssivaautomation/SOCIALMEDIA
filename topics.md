@@ -2,7 +2,8 @@
 | Story | Part | Status |
 |---|---|---|
 | 3:03 AM | 1 | Posted to TikTok 2026-12-29 (old version) and 2026-12-30 (v2). YouTube due 2026-12-30 at 16:05 Perth with the v2 video (this uses the upload window that includes 2026-12-31 07:00, so the next free YouTube 7 am is 2027-01-01, handled in another chat) |
-| 3:03 AM | 2 | Awaiting approval (made 2026-12-30, scripts in engine/stories/303am/part-2; not posted) |
+| 3:03 AM | 2 | Remade with the new cast in another chat; that chat asks for approval and posts it. Do not make, send or post it anywhere else |
+| 3:03 AM | 3 | Next |
 
 # Older "What if" topics (paused)
 | No. | Topic | Status |

@@ -12,3 +12,4 @@
 - VSCO 2 Community Edition orchestra samples (Versilian Studios): CC0.
 - MakeHuman / MPFB body model used for Anna: assets CC0; the tool is GPLv3 and is not included here. Anna is not a real person.
 - Blender (bpy): GPL, used as a tool. Kokoro voice model: Apache 2.0.
+- Supertonic 3 voices: code MIT, model under its own open licence; used through sherpa-onnx (Apache 2.0).
