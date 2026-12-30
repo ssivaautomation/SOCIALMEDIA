@@ -15,7 +15,7 @@ Both daily jobs read this file at the start of every run. It never changes the f
 
 ## 3. Titles and words (different for each app)
 - YouTube: a title under 70 characters with the search phrase near the front and one open question or shock, true to the video. The first line of the description repeats the search phrase naturally. 3 hashtags. 8 to 12 tags.
-- TikTok: a short spoken-style caption with the hook, one question to answer, and 3 to 5 hashtags.
+- TikTok: follow section 6.
 - Hashtags: #StrangeMorrowFilms, 1 or 2 for the niche, 1 for the subject, and 1 rising tag only if it truly fits. Choose them again for every video. Never #fyp, #foryou, #viral or an unrelated trend.
 
 ## 4. Cover
@@ -26,6 +26,33 @@ Both daily jobs read this file at the start of every run. It never changes the f
 - Impressions and click-through rate are not available through Windsor: they are only in YouTube Studio. Say so, never guess them.
 - Add a dated table row for each new video, then one lesson. Compare videos of similar age. Under about 1,000 views a difference may be luck, so call it "early sign" and test it again before making it a rule.
 - Windsor's trial limits, per Pacific day (it resets at 4 pm Perth, 3 pm in US summer time): 1 YouTube upload and 10 YouTube changes. Always keep 2 free for the film's upload and cover.
+
+## 6. TikTok search (the owner's standing rules, 30 December 2026)
+**Research, every video, before writing the caption (counts inside the limits of section 1; stop when a page does not open):**
+1. TikTok Creative Center opens without a sign-in in the cloud browser: https://ads.tiktok.com/creative/creativeCenter/trends/hashtag?region=US&period=7 (only the top 3 hashtags show without a sign-in). Never sign in for him.
+2. TikTok's own search suggestions are the best keyword source. If his Chrome is connected (Claude in Chrome), type 2 or 3 seed phrases about THIS video in the TikTok search box and note the suggestions. Do not like, follow, comment or change anything. If Chrome is not connected, use the newest suggestions in the keyword log and one web search.
+3. Creator Search Insights is only in the phone app: use it only if he sends a screenshot. Never claim it was checked.
+4. Write in the keyword log: date, seed, what TikTok suggested, the primary phrase and 1 or 2 secondary phrases chosen. Suggestions show that people search a phrase, not how many: never write a search volume.
+**Use the words in four places, naturally, only if they are true for the video:**
+- Caption: the primary phrase in the first line. Then the open question, then a two-answer question. 90 to 220 characters before the hashtags. No keyword lists.
+- On screen: the primary phrase or its key words in the first 3 seconds. Spoken: once in the narration if it sounds natural (never break the film's third-person rule).
+- Cover: 2 to 4 huge words. Subtitles: accurate, word by word.
+- Film parts: write "Part N" in the caption, because people search "scary story part 2".
+**Hashtags, 3 to 6:** #StrangeMorrowFilms, 1 for the story or subject, 2 or 3 for the niche that match the primary phrase, 1 rising tag only if it truly fits. Never the same set twice in a row. Never #fyp, #foryou, #viral.
+**Always:** is_ai_generated true. Original or CC0 material only. The film goes to both apps as one video with separate words for each; the "What happens if" videos stay TikTok only, as he asked.
+**Learn (with section 5):** also read video_reach, video_favorites (saves), video_profile_views, video_view_retention_second with video_view_retention_percentage, and video_impression_sources_impression_source with video_impression_sources_percentage (the share that comes from Search). Search queries and rewatches are not in Windsor: queries are in TikTok Studio, Analytics, when there is enough traffic; rewatches are not shown. Say so, never guess.
+**Account facts:** personal account, on purpose: Creator Rewards needs a personal account, and is not open to Australia (checked 30 December 2026). Bio set 30 December 2026. TikTok allows the name to change after 5 January 2027 and the username after 28 January 2027; another chat does that.
+
+### Keyword log
+| Date | Typed in TikTok search | TikTok suggested |
+|---|---|---|
+| 2026-12-30 | short horror | short horror film; short horror story ai; short horror story animation; short horror movies ideas |
+| 2026-12-30 | plot twist | plot twist short horror story; scary stories with a plot twist; horror stories with plot twist; horror plot twist movies (typed in front of "short horror", so it leans to horror) |
+| 2026-12-30 | sci fi short | sci fi short horror movie; sci fi short horror; sci fi horror |
+| 2026-12-30 | scary story part | scary story part 2; part 1; part 3; part 4; part 5 |
+| 2026-12-30 | what happens if | what happens if you don't...; what if this happens; what happens in 2028 |
+
+TikTok baseline, 22 to 28 December 2026 (TikTok Studio): 500 video views, 5 profile views, 0 shares. For You 98.6%, profile 1.4%, Search 0%. No search queries yet. Creative Center, United States, last 7 days: #christmaseve, #christmashaul, #clinteastwood. None fits us.
 
 ## Numbers, 30 December 2026
 | Video | App | Views | Average watched | Finished | Likes |
