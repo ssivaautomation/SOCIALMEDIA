@@ -8,18 +8,19 @@
 
 # Daily "What happens if" shorts (TikTok only, 4 pm Perth, about 30 seconds)
 A separate daily job. These never use YouTube and never take the movie's 7 am slot.
+NEVER REPEAT a topic. Already done, so do not make these or anything close to them: Earth stops spinning; the Sun disappears; living without sleep; the sea disappears (tsunami). Also skip every topic marked Posted below. If the next topic is too close to a finished one, replace it with a new one.
 | No. | Topic | Status |
 |---|---|---|
 | W01 | What happens if you fall into a hole through the whole Earth? | Next |
 | W02 | What happens if the Moon disappears tonight? | |
-| W03 | What happens if you don't sleep for 3 days? | |
+| W03 | What happens if you fall from the edge of space? | |
 | W04 | What happens if lightning hits your plane? | |
 | W05 | What happens if you stand on Mars without a suit? | |
 | W06 | What happens if the internet stops for one week? | |
 | W07 | What happens if you shrink to the size of an ant? | |
 | W08 | What happens if gravity stops for 10 seconds? | |
 | W09 | What happens if you fall into a black hole? | |
-| W10 | What happens if you never see the Sun for a year? | |
+| W10 | What happens if a volcano wakes up under your city? | |
 | W11 | What happens if Earth gets a second moon? | |
 | W12 | What happens if everyone disappears except you? | |
 | W13 | What happens if the oceans freeze overnight? | |
