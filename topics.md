@@ -6,7 +6,7 @@
 | 3:03 AM | 3 | Made 2026-12-30. TikTok due 2026-12-31 at 07:00 Perth. YouTube due 2026-12-31 at 07:04 Perth (the owner uploaded part 2 by hand, so the slot was free) |
 | 3:03 AM | 4 | Next |
 
-# Daily "What happens if" shorts (TikTok only, 4 pm Perth, about 30 seconds)
+# Daily "What happens if" shorts (TikTok only, 6 pm Perth, about 30 seconds)
 A separate daily job. These never use YouTube and never take the movie's 7 am slot.
 NEVER REPEAT a topic. Already done, so do not make these or anything close to them: Earth stops spinning; the Sun disappears; living without sleep; the sea disappears (tsunami). Also skip every topic marked Posted below. If the next topic is too close to a finished one, replace it with a new one.
 | No. | Topic | Status |
