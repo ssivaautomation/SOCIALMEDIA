@@ -1,3 +1,5 @@
+Growth rules for every video: read engine/GROWTH.md first.
+
 # Current format: serial stories
 | Story | Part | Status |
 |---|---|---|
