@@ -41,7 +41,7 @@ Both daily jobs read this file at the start of every run. It never changes the f
 **Hashtags, 3 to 6:** #StrangeMorrowFilms, 1 for the story or subject, 2 or 3 for the niche that match the primary phrase, 1 rising tag only if it truly fits. Never the same set twice in a row. Never #fyp, #foryou, #viral.
 **Always:** is_ai_generated true. Original or CC0 material only. The film goes to both apps as one video with separate words for each; the "What happens if" videos stay TikTok only, as he asked.
 **Learn (with section 5):** also read video_reach, video_favorites (saves), video_profile_views, video_view_retention_second with video_view_retention_percentage, and video_impression_sources_impression_source with video_impression_sources_percentage (the share that comes from Search). Search queries and rewatches are not in Windsor: queries are in TikTok Studio, Analytics, when there is enough traffic; rewatches are not shown. Say so, never guess.
-**Account facts:** personal account, on purpose: Creator Rewards needs a personal account, and is not open to Australia (checked 30 December 2026). Bio set 30 December 2026. TikTok allows the name to change after 5 January 2027 and the username after 28 January 2027; another chat does that.
+**Account facts:** personal account, on purpose: Creator Rewards needs a personal account, and is not open to Australia (checked 30 December 2026). Bio set 30 December 2026, with the YouTube name @WhatIfTomorrow5 as plain text (a tappable link can only be added in the phone app). TikTok allows the name to change after 5 January 2027 and the username after 28 January 2027; another chat does that.
 
 ### Keyword log
 | Date | Typed in TikTok search | TikTok suggested |
