@@ -14,7 +14,7 @@ Both daily jobs read this file at the start of every run. It never changes the f
 - Quality comes first: if it is weak or fails a check, do not post it just to fill the slot. Tell the owner.
 
 ## 3. Titles and words (different for each app)
-- YouTube: a title under 70 characters with the search phrase near the front and one open question or shock, true to the video. The first line of the description repeats the search phrase naturally. 3 hashtags. 8 to 12 tags.
+- YouTube: a title in the mini-story shape shown in "What works for similar YouTube Shorts" below, under 70 characters with the search phrase near the front and one open question or shock, true to the video. The first line of the description repeats the search phrase naturally. 3 hashtags. 8 to 12 tags.
 - TikTok: follow section 6.
 - Hashtags: #StrangeMorrowFilms, 1 or 2 for the niche, 1 for the subject, and 1 rising tag only if it truly fits. Choose them again for every video. Never #fyp, #foryou, #viral or an unrelated trend.
 
@@ -26,6 +26,14 @@ Both daily jobs read this file at the start of every run. It never changes the f
 - Impressions and click-through rate are not available through Windsor: they are only in YouTube Studio. Say so, never guess them.
 - Add a dated table row for each new video, then one lesson. Compare videos of similar age. Under about 1,000 views a difference may be luck, so call it "early sign" and test it again before making it a rule.
 - Windsor's trial limits, per Pacific day (it resets at 4 pm Perth, 3 pm in US summer time): 1 YouTube upload and 10 YouTube changes. Always keep 2 free for the film's upload and cover.
+
+## What works for similar YouTube Shorts (measured 30 December 2026)
+Read from YouTube itself: exact upload time, views and length. 145 Shorts found by search (109 horror and story, 36 "what if"), 2 to 45 days old, plus the latest 248 Shorts of 12 similar channels, mostly small. "Hit" = 100,000 views or more. Small samples: early signs, not rules.
+- **Time of day: no reliable winner, so posting times stay as they are.** In the search sample, horror posted 6 pm to midnight Perth was a hit 7 of 21 times, against 8 of 86 at other hours. But inside the same channels those evening hours did worse than their usual, and midnight to 3 am did best. The two tests disagree. YouTube also says the hour makes little long-term difference. Our TikTok viewers are 80 to 85% in Australia: 7 am and 6 pm Perth are 10 am and 9 pm in Sydney, which suits them. YouTube viewer countries: no data yet.
+- **Length: 20 to 34 seconds did best for horror**, about 1 in 3 was a hit, against about 1 in 10 at 35 to 62 seconds. Aim for the short end of the owner's range: 32 to 34 seconds with the end card.
+- **Titles that are a whole mini story with a reversal** win for small channels. Real examples: "His Son Called... But He Was Sitting Right Next to Him" (555,000 views, channel with 4,160 subscribers); "She Got Her Sight Back But What She Saw Was HORRIFYING" (1.8 million, same channel); "Never Look Under His Bed" (334,000, 842 subscribers); "A Stranger Lived In His CLOSET" (984,000, big channel).
+- **What we do:** YouTube film titles use "someone + normal thing + BUT + impossible thing", or a forbidden rule ("Never..."), then "| 3:03 AM Part N". The first spoken line says the same thing in the same simple words. Never copy a title or a story. The same shape helps "What happens if" openings.
+- Check again when 5 or more new film parts have been out for 3 days.
 
 ## 6. TikTok search (the owner's standing rules, 30 December 2026)
 **Research, every video, before writing the caption (counts inside the limits of section 1; stop when a page does not open):**
