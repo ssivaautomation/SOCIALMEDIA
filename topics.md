@@ -15,7 +15,7 @@ NEVER REPEAT a topic. Already done, so do not make these or anything close to th
 | No. | Topic | Status |
 |---|---|---|
 | W01 | What happens if you fall into a hole through the whole Earth? | Posted to TikTok 2026-12-30 |
-| W02 | What happens if the Moon disappears tonight? | Next |
+| W02 | What happens if the Moon disappears tonight? | Being made 2026-12-31 |
 | W03 | What happens if you fall from the edge of space? | |
 | W04 | What happens if lightning hits your plane? | |
 | W05 | What happens if you stand on Mars without a suit? | |
