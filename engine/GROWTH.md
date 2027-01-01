@@ -1,6 +1,14 @@
 # Strange Morrow Films: growth rules for every video (the owner's standing rules, 30 December 2026)
 Both daily jobs read this file at the start of every run. It never changes the film's plot, cast, voices, video standard or posting times. Film parts are about 35 seconds from part 4 on (his choice).
 
+## Who we make it for (the owner chose this on 1 January 2027; check again about 15 January)
+- Main viewer: adults 25 to 44. YouTube, 28 December to 1 January: 35-44 is 39%, 25-34 28%, 13-17 18%, 45-54 10%, 18-24 6%; men 62%, women 38%. TikTok gives no ages yet. Small numbers: early sign.
+- YouTube: aim at the United States first (452 views, then India 240, Philippines 192, Germany 128, Australia 116, UK 110). TikTok: aim at Australia (80 to 95% of viewers).
+- Words: simple, clear English that works in every country, big captions, and no slang or local jokes. Numbers that US viewers can follow: on YouTube avoid km and Celsius in titles, or give both.
+- Film: lean on marriage, trust, home and family secrets, without changing the plot. "What happens if": between two equal topics, pick the one Australians meet in daily life (beach, storms, heat, flying).
+- Keep everything fine for teenagers, because 18% are 13 to 17. This never means "made for kids": that stays No.
+- This is a focus, not a limit: never block countries or ages.
+
 ## 1. Before making (at most 3 searches and 2 page reads)
 - Look for what is rising THIS WEEK on YouTube Shorts, TikTok and Google Trends in our kind of video: suspense, horror, storytime, "what if", space, science. Useful pages: scrollsonar.com/trends/tiktok, tokchart.com/tiktok-trending-hashtags, and a search for news from the last 7 days.
 - Write 3 lines in the log below: what is rising, why people watch it, and the one idea we use (a hook style, a question, a search phrase). Give the source and date. If there is no reliable figure, write "no reliable data". Never invent a trend or a number.
