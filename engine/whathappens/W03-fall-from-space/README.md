@@ -1,0 +1,8 @@
+# W03 fall from the edge of space (31 s, TikTok only). Newest base: copy this folder for the next video.
+Work in /home/claude/wNN: copy files, run `engine/setup.sh` and `engine/kit/setup.sh`, compile s.c; `python3 voice.py; python3 tl.py`; `OUT=$PWD/img python3 shots.py` (8 min, `q` = 40 s test, names = only those); `python3 r.py still 1 2 3`; `a.py`; `cov.py`; `bash build.sh out.mp4` (4 min).
+- s.c fall(): the view from any height (60 km to the ground): curved Earth, real blue air, clouds, fields, sun. r.py: fog() rush through cloud, frost(), dark() (black out), alti() height scale, speed(), chute(), plane().
+- shots.py: woman, late 20s, short curly black hair, orange pressure suit, clear helmet, boots. Images: face, cold (afraid, from above), calm, wide, hang.
+- Lights in front have visible_glossy off, or they show as white squares on the helmet.
+- tl.py (fixed here, use this one): finds where each phrase really starts. Before, a caption could run ahead of the voice. After voice.py, read its list: each phrase must have a sensible start and end.
+- Story shape: height countdown 39 km, sound barrier, spin, cold, twist (lower = slower), yes or never. Next video: no falling and no space, a different opening.
+Facts: 2012 jump from 38,969 m, 1,357.6 km/h (Mach 1.25), sound barrier after 34 s, top speed at 50 s, flat spin 13 s: redbull.com/us-en/red-bull-stratos-release-mission-data. No wind, no feeling of speed, silence, coldest air -70 C at 15.2 km, spin danger (Kittinger, 1960): nationalgeographic.com/science/article/121008-joseph-kittinger-felix-baumgartner-skydive-science. 39 km is the stratosphere, often called the edge of space; space itself is usually counted from 100 km.
