@@ -73,8 +73,30 @@ Read from YouTube itself: exact upload time, views and length. 145 Shorts found 
 | 2026-12-31 | (Chrome not connected, so nothing typed) | W02 uses: what happens if the moon disappears (main), space, what if |
 | 2027-01-01 | (Chrome not connected, so nothing typed: used the 30 December suggestions) | Part 5 uses: short horror story (main), scary story part 5 |
 | 2027-01-01 | (Chrome not connected, so nothing typed) | W03 uses: what happens if you fall from space (main), space facts, what if |
+| 2027-01-02 | (Chrome not connected, so nothing typed: used the 30 December suggestions) | Part 6 uses: short horror film (main), scary story part 6, plot twist |
 
 TikTok baseline, 22 to 28 December 2026 (TikTok Studio): 500 video views, 5 profile views, 0 shares. For You 98.6%, profile 1.4%, Search 0%. No search queries yet. Creative Center, United States, last 7 days: #christmaseve, #christmashaul, #clinteastwood. None fits us.
+
+## Numbers, 2 January 2027 (06:40 Perth)
+| Video | App | Views | Average watched | Finished | Likes |
+|---|---|---|---|---|---|
+| Sun disappeared (52 s) | TikTok | 244 | 22.1 s | 17% | 6 |
+| Earth stopped (45 s) | TikTok | 223 | 10.1 s | 9% | 3 |
+| Sea disappeared (23 s) | TikTok | 246 | 9.4 s | 29% | 2 |
+| Fall through the Earth (31 s) | TikTok | 191 | 9.5 s | 10% | 3 |
+| Moon disappears (30 s) | TikTok | 193 | 10.5 s | 12% | 1 |
+| Fall from space (30 s), 13 hours old | TikTok | 198 | 10.1 s | 11% | 5 |
+| 3:03 AM part 1, first version / v2 | TikTok | 129 / 84 | 6.0 / 3.6 s | 2% / 0% | 1 / 1 |
+| 3:03 AM part 2 (53 s) | TikTok | 127 | 7.0 s | 3% | 4 |
+| 3:03 AM part 3 (51 s) | TikTok | 100 | 3.7 s | 1% | 0 |
+| 3:03 AM part 4 (32 s), 24 hours old | TikTok | 64 | 3.8 s | 2% | 2 |
+| Earth stopped | YouTube | 1,162 | 29.9 s | 58% watched | 12 |
+| Sun disappeared | YouTube | 725 | 40.8 s | 68% watched | 10 |
+| 3:03 AM part 1 | YouTube | 1,250 | 39.7 s | 61% watched | 24 |
+| 3:03 AM part 2 | YouTube | 1,127 | 26.6 s | 44% watched | 7 |
+
+Windsor did not return YouTube rows for parts 3 and 4 yet.
+Lesson (early sign, small numbers): the shorter part 4 did not keep TikTok viewers longer than the long part 3 (3.8 s against 3.7 s), so length is not the problem there: the first 4 seconds are. YouTube viewers stay with the film far longer than TikTok viewers. Part 6 tests a hook that needs no story knowledge ("One of us is not human") over one face in two colours.
 
 ## Numbers, 30 December 2026
 | Video | App | Views | Average watched | Finished | Likes |
@@ -103,3 +125,4 @@ Early signs (small numbers, test again):
 - 2026-12-31 (W02). Rising: mystery and curiosity hooks still lead, 46.5% of 7,508 TikToks did well, up from 44.8% the week before (virlo.ai, snapshot of 28 December 2026, its own score). The Moon is in this week's news: AP listed the 2027 Moon and Sun events on 28 December. "What if" and space on TikTok: no reliable data. We use: the Moon topic, an impossible event on frame one, and a last question with two clear answers.
 - 2027-01-01 (part 5). Rising: curiosity and mystery openings 34.8% to 44.8% did well, the top kind; story teases 27% to 32.7% (virlo.ai, snapshot of 21 December 2026, its own score). A search found nothing newer that is reliable. Horror and hashtags: no reliable data this week. We use: one impossible sentence first ("I'm in the bedroom", from a wife who is at work), then her voice in two places.
 - 2027-01-01 (W03). One search for this week's space, science and "what if" trends on TikTok: no reliable data. Newest reliable sign stays curiosity hooks (virlo.ai, 21 to 28 December 2026). We use: the question over her face on frame one, a height countdown, and a last question with two answers (yes or never).
+- 2027-01-02 (part 6). One search for this week's horror and story trends: no reliable data. Newest reliable sign stays curiosity hooks (virlo.ai, 21 to 28 December 2026). We use: one impossible sentence that works alone ("One of us is not human") and a last question with two answers (left or right).
