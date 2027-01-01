@@ -8,6 +8,7 @@ Both daily jobs read this file at the start of every run. It never changes the f
 - Film: lean on marriage, trust, home and family secrets, without changing the plot. "What happens if": between two equal topics, pick the one Australians meet in daily life (beach, storms, heat, flying).
 - Keep everything fine for teenagers, because 18% are 13 to 17. This never means "made for kids": that stays No.
 - This is a focus, not a limit: never block countries or ages.
+- YouTube uploads: always set default_language en and default_audio_language en in the same upload call (done by hand for parts 1 to 4, Earth and Sun on 1 January 2027; part 5 was left alone because it was scheduled).
 
 ## 1. Before making (at most 3 searches and 2 page reads)
 - Look for what is rising THIS WEEK on YouTube Shorts, TikTok and Google Trends in our kind of video: suspense, horror, storytime, "what if", space, science. Useful pages: scrollsonar.com/trends/tiktok, tokchart.com/tiktok-trending-hashtags, and a search for news from the last 7 days.
