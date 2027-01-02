@@ -1,8 +1,10 @@
-# W04 lightning hits your plane (30 s, TikTok only). Newest base: copy this folder for the next video.
+# W04 lightning hits your plane (51 s, TikTok only; the owner asked for 50 to 60 s). Newest base: copy this folder for the next video.
 Work in /home/claude/wNN: copy files, run `engine/setup.sh` and `engine/kit/setup.sh`, compile s.c, and `gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC cloud.c -o cloud.so -lm`; `python3 voice.py; python3 tl.py`; `python3 plates.py` (1 min); `OUT=$PWD/img python3 plane.py` (1 min); `OUT=$PWD/img python3 shots.py` (18 min, `q` = 1 min test, names = only those); `python3 r.py still 1 2 3`; `a.py`; `cov.py`; `bash build.sh out.mp4` (2 min).
 - cloud.c + plates.py: storm clouds and a sea of clouds. Moonlight and lightning light are separate, so r.py plate(I=) makes any cloud flash.
 - plane.py: our own airliner (no brand), 7 views. shots.py: man about 30, short black hair, blue jumper, in a cabin: cab (lights on), cabf (flash), cabd (dark), face, seat (cut out), aisle.
 - r.py: bolt() grows lightning between two points, env() flash and flicker, mini() small plane that shows where the lightning is, cabin() puts the storm in the window.
 - a.py adds thunder(), zap(), rainy().
-- Story shape: one picture (in, along the skin, out), countdown 3 2 1, safe moment, twist, window or aisle. Next video: no plane, no countdown 3 2 1, no storm.
+- Story shape: one picture (in, along the skin, out), countdown 5 to 1, safe moment, hidden net, twist, window or aisle. Next video: no plane, no countdown with numbers, no storm.
 Facts: each US airliner is hit more than once a year on average, planes often trigger it, in at the nose or wing tip and out at the tail, flash and loud noise, lights can flicker, the aluminium skin conducts: scientificamerican.com/article/what-happens-when-lightni. 50,000 F (about 28,000 C), 5 times the Sun's surface: weather.gov/safety/lightning-temperature.
+- After plane.py, turn img/topb.png a quarter to the left (nose up). a.py: the score is now a list (Z) of time, root, hit, chords: change the list, not the code. r.py also has cockpit(), wing skin and fuel, shielded cable, metal net, 9 in 10.
+More facts: about 90% of strikes thought to be started by the aircraft: flyingmag.com/how-can-an-aircraft-get-struck-by-lightning-without-a-close-thunderstorm. Once a year on average, thick wing skin round the fuel, shielded wires and backups, metal mesh in carbon planes: smithsonianmag.com/air-space-magazine/how-things-work-lightning-protection-161993347.

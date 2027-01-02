@@ -1,6 +1,8 @@
 # Strange Morrow Films: growth rules for every video (the owner's standing rules, 30 December 2026)
 Both daily jobs read this file at the start of every run. It never changes the film's plot, cast, voices, video standard or posting times. Film parts are about 35 seconds from part 4 on (his choice).
 
+**Length of "What happens if" videos: 50 to 60 seconds, end card included (the owner chose this on 2 January 2027; W01 to W03 were about 30). About 130 spoken words, 5 or 6 stages, a small surprise near the middle. Add facts and scenes, never slow or repeated ones. Film parts stay as they are.**
+
 ## Who we make it for (the owner chose this on 1 January 2027; check again about 15 January)
 - Main viewer: adults 25 to 44. YouTube, 28 December to 1 January: 35-44 is 39%, 25-34 28%, 13-17 18%, 45-54 10%, 18-24 6%; men 62%, women 38%. TikTok gives no ages yet. Small numbers: early sign.
 - YouTube: aim at the United States first (452 views, then India 240, Philippines 192, Germany 128, Australia 116, UK 110). TikTok: aim at Australia (80 to 95% of viewers).

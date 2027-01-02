@@ -61,23 +61,31 @@ E_,D_,Cn,G_,A_,B_,F_=40,38,36,43,45,35,41
 def thunder(t,g=1.,d=2.6):
     x=nz(.10)*np.exp(-T(.10)*35);add(fx,t,hpf(x,1200),3.2*g);r=lpf(nz(d),420)*np.exp(-T(d)*1.5)*(.6+.4*np.sin(T(d)*23+3*np.sin(T(d)*7)));add(fx,t+.03,r,4.2*g,rg.uniform(-.3,.3));add(fx,t,boom(d,28,150),1.1*g)
 def zap(t,d,g=1.):x=T(d);s=bp(nz(d),1800,7000)*(rg.random(len(x))>.985).astype(float);s=fftconvolve(s,np.exp(-T(.004)*900))[:len(x)];add(fx,t,(s*3+.25*np.sign(np.sin(2*np.pi*100*x))*bp(nz(d),900,4000))*np.minimum(1,(d-x)*8),g)
-hit(0,E_,1.2);thunder(0,1.2);drive(B/2,C1,(E_,),1.,True,False);hit(C1,G_,1.);drive(C1+B/2,C2-.05,(G_,D_),1.05)
-hit(C2,E_,1.);thunder(C2+.25,.6);drive(C2+B/2,CU,(E_,),.9,True,False);drive(CU,CT,(Cn,D_),1.05,True,False);zap(CU,CT-CU,.9);riser(CT,.6,.8);hit(CT,E_,1.1);thunder(CT,.5);drive(CT+B/2,C3,(E_,),1.,True,False);hit(C3,Cn,1.1);drive(C3+B/2,C4-.1,(Cn,D_),1.,True,True)
-kick(C4,1.2);P('cbs',E_,C4,.9,1.,1.6);riser(CF,min(.5,CF-C4),1.2);hit(CF,E_,1.25);thunder(CF,.7);drive(CF+B/2,C5,(E_,),1.05,True,False);hit(C5,G_,1.15);thunder(C5,.9);drive(C5+B/2,C6-.05,(G_,D_),1.15)
-kick(C6,1.2);riser(CH_,min(.5,CH_-C6),1.2);hit(CH_,F_,1.25);zap(CH_,.9,1.);thunder(CH_,.5);drive(CH_+B/2,C7,(F_,),1.1,True,False);hit(C7,F_+1,1.1);drive(C7+B/2,C8-.1,(F_+1,E_,F_),1.15);riser(C8,.8,1.)
-kick(C8,1.3);riser(CB,min(.5,CB-C8),1.2);hit(CB,E_-2,1.5);thunder(CB,1.5,3.2);add(fx,CB,boom(3.,25,160),1.4);drive(CB+B,C9,(E_,),1.05,True,False);hit(C9,F_,.8);drive(C9+B/2,C10-.05,(F_,E_),1.05);riser(C10,.6,1.)
-hit(C10,G_,1.2);zap(C10,C11-C10-.2,.55)                         # protected: big bright chord
-for m in(67,71,74,79):P('hn',m,C10,C11-C10-.2,1.,.6);P('vn',m+12,C10,C11-C10-.2,.9,.45)
-drive(C10+B/2,C11-.1,(G_,D_),1.1);riser(C11,.6,1.1)
-hit(C11,E_,1.35);drive(C11+B,C12,(E_,),1.,True,False);hit(C12,Cn,1.15);zap(C12,.8,.9);riser(C12+.7,.5,.9);hit(C12+.7,D_,1.);thunder(C12+.7,.9);drive(C12+.7+B/2,C13,(D_,),1.15,True,False);hit(C13,A_,1.1);drive(C13+B/2,C14-.1,(A_,Cn,D_),1.15);thunder(C13+.95,.6)
-hit(C14,G_,1.25);drive(C14+B/2,C15-.05,(G_,D_),1.1);riser(C15,.6,1.)
-for m in(67,71,74):P('hn',m,C14,C15-C14-.1,1.,.6)
-hit(C15,E_,1.2);thunder(C15,.5);drive(C15+B/2,C16,(E_,Cn),1.05);hit(C16,D_,.9);drive(C16+B/2,CA,(D_,),1.1,True,False);kick(CA,1.3);drive(CA,C17,(B_,),1.15);riser(C17,.5,1.)
-hit(C17,E_,1.3);drive(C17+B/2,END-.45,(E_,Cn),1.15,True,False)
+# the score follows the cuts: (time, root, hit, chords, level, full drums)
+Z=[(0,E_,1.2,(E_,),1.,1),(C1,G_,1.,(G_,D_),1.05,1),(C2,E_,1.,(E_,),.9,1),(CU,0,0,(Cn,D_),1.05,1),(CT,E_,1.1,(E_,),1.,1),(C3,Cn,1.1,(Cn,D_),1.,1),
+(C4,E_,0,0,0,0),(CF,E_,1.25,(E_,),1.05,1),(C5,G_,1.15,(G_,D_),1.15,1),(C8,E_,0,0,0,0),(CB,38,1.5,(E_,),1.05,1),(C9,F_,.8,(F_,E_),1.05,1),
+(C6,E_,0,0,0,0),(CH_,F_,1.25,(F_,),1.1,1),(C7,F_+1,1.1,(F_+1,E_,F_),1.15,1),(F1,E_,0,0,0,0),(CX,A_,1.2,(A_,Cn),1.05,1),(F2,D_,1.1,(D_,A_,Cn),1.1,1),
+(K1,E_,0,0,0,0),(CP_,F_,1.25,(F_,E_),1.05,1),(K2,G_,1.1,(G_,D_,A_),1.1,1),(C10,G_,1.2,(G_,D_),1.1,1),(M1,Cn,1.,(Cn,G_),.85,0),(M2,D_,1.2,(D_,A_),1.1,1),
+(C11,E_,1.35,(E_,),1.,1),(C12,Cn,1.15,(Cn,D_),1.15,1),(N9,A_,1.15,(A_,),1.05,1),(C13,F_,1.1,(F_,D_),1.15,1),(C14,G_,1.25,(G_,),1.,1),(Y2,E_,1.,(E_,D_),1.05,1),
+(C15,E_,1.2,(E_,Cn),1.05,1),(C16,D_,.9,(D_,),1.1,1),(CA,0,0,(B_,),1.15,1),(C17,E_,1.3,(E_,Cn),1.15,1)]
+for q,(t0,m,g,ch,lv,fl) in enumerate(Z):
+    e=Z[q+1][0] if q+1<len(Z) else END-.45;nx=Z[q+1][2] if q+1<len(Z) else 0
+    if ch==0:kick(t0,1.3);P('cbs',E_,t0,.9,1.,1.7);riser(e,min(.5,e-t0),1.2);continue
+    if g:hit(t0,m,g)
+    else:kick(t0,1.3)
+    last=q==len(Z)-1;a0=t0+(B/2 if g else 0)
+    if e-a0>B/2:drive(a0,e-(0 if last else .05),ch,lv,bool(fl),not last and e-t0>1.6)
+    if nx>=1.1 and e-t0>1.:riser(e,.5,.8)
+for t0,g in((0,1.2),(C2+.25,.6),(CT,.5),(CF,.7),(C5,.9),(CB,1.5),(CH_,.5),(CP_,.9),(K2,.4),(M2,.7),(C12+.7,.9),(C13+.95,.6),(C15,.5)):thunder(t0,g)
+add(fx,CB,boom(3.,25,160),1.4)
+for t0,d,g in((CU,CT-CU,.9),(CH_,.9,1.),(CX+.2,1.,.9),(F2,1.6,.7),(CP_,.8,.9),(K2,1.,.7),(C10,C11-C10-.2 if C11-C10<3 else 2.,.55),(M2,1.5,.8),(C12,.8,.9)):zap(t0,d,g)
+for t0,t1_ in((C10,M1),(C14,Y2)):
+    for m in(67,71,74):P('hn',m,t0,t1_-t0-.1,1.,.6);P('vn',m+12,t0,t1_-t0-.1,.9,.4)
+for q in range(10):X('BDrumNewhit_v7_rr2',N9+.1+q*.06,.5)
 def whoosh(at,d,k,up):x=T(d)/d;add(fx,at-(d if up else 0),bp(nz(d),250,4500)*(x**2.5 if up else (1-x)**2),k)
-for q in(C1,C2,C3,C5,C7,C9,C12,C13,C14,C16):whoosh(q,.3,.35,1)
+for q in(C1,C2,C3,C5,C7,C9,C12,C13,C14,C16,F1,F2,K1,K2,M1,M2,N9,Y2):whoosh(q,.3,.35,1)
 def rainy(a,b,k):x=T(b-a);add(fx,a,bp(nz(b-a)[:len(x)],900,6000)*np.minimum(1,x*6)*np.minimum(1,(b-a-x)*6),k)
-for a_,b_ in((0,C1),(C5,C6),(C8,C9),(C11,C13)):rainy(a_,b_,.22)
+for a_,b_ in((0,C1),(C5,C6),(C8,C9),(C11,N9)):rainy(a_,b_,.22)
 # ---- mix the music
 ir=rg.normal(size=(int(1.6*R),2))*np.exp(-T(1.6)*3.6)[:,None];ir=np.stack([bp(ir[:,q],200,5000) for q in(0,1)],1);ir/=np.sqrt((ir**2).sum(0))
 orc=orc.astype(float);orc=orc+.28*np.stack([fftconvolve(orc[:,q],ir[:,q])[:N] for q in(0,1)],1)

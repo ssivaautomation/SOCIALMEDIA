@@ -11,7 +11,7 @@ Growth rules for every video: read engine/GROWTH.md first.
 | 3:03 AM | 6 | Made 2027-01-02 (32 s). TikTok due 2027-01-03 at 07:00 Perth. YouTube: uploaded 2027-01-02 as private, public by itself on 2027-01-03 at 07:04 Perth: https://www.youtube.com/watch?v=Y8JyZuPtgHg |
 | 3:03 AM | 7 | Next (TikTok 2027-01-04 at 07:00, YouTube 2027-01-04 at 07:04) |
 
-# Daily "What happens if" shorts (TikTok only, 6 pm Perth, about 30 seconds)
+# Daily "What happens if" shorts (TikTok only, 6 pm Perth, 50 to 60 seconds: the owner chose this on 2 January 2027)
 A separate daily job. These never use YouTube and never take the movie's 7 am slot.
 NEVER REPEAT a topic. Already done, so do not make these or anything close to them: Earth stops spinning; the Sun disappears; living without sleep; the sea disappears (tsunami). Also skip every topic marked Posted below. If the next topic is too close to a finished one, replace it with a new one.
 | No. | Topic | Status |
@@ -19,7 +19,7 @@ NEVER REPEAT a topic. Already done, so do not make these or anything close to th
 | W01 | What happens if you fall into a hole through the whole Earth? | Posted to TikTok 2026-12-30 |
 | W02 | What happens if the Moon disappears tonight? | Posted to TikTok 2026-12-31 |
 | W03 | What happens if you fall from the edge of space? | Posted to TikTok 2027-01-01 |
-| W04 | What happens if lightning hits your plane? | Ready, goes on TikTok 2027-01-02 at 6 pm |
+| W04 | What happens if lightning hits your plane? | Ready (51 s version), waiting for the owner to say yes |
 | W05 | What happens if you stand on Mars without a suit? | |
 | W06 | What happens if the internet stops for one week? | |
 | W07 | What happens if you shrink to the size of an ant? | |

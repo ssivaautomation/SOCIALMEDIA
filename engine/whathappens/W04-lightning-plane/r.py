@@ -25,7 +25,7 @@ def man(a,n,x,y,s,rot=0,L=1.,tint=(1,1,1),blur=0):
 def dot(c,x,y,r,t,col='FFD21F'):
     for R_,a in((r*4.5,.30),(r*2.4,.45)):g=C.RadialGradient(x,y,0,x,y,R_);g.add_color_stop_rgba(0,*hx(col,a));g.add_color_stop_rgba(1,*hx(col,0));c.set_source(g);c.arc(x,y,R_,0,7);c.fill()
     c.arc(x,y,r,0,7);c.set_source_rgb(1,1,1);c.fill_preserve();c.set_line_width(r*.35);c.set_source_rgba(*hx(col));c.stroke()
-KEY={'NOSE,','TAIL.','INSIDE!','FLASH.','DAY.','HEAT.','SUN!','BANG.','FLICKER.','AROUND','THROUGH','TWIST.','STARTED','TRIGGER','YEAR.','SEAT,','AISLE?'}
+KEY={'NOSE,','TAIL.','INSIDE!','FLASH.','DAY.','HEAT.','SUN!','BANG.','FLICKER.','AROUND','THROUGH','TWIST.','STARTED','TRIGGER','YEAR.','SEAT,','AISLE?','FUEL.','THICK.','COMPUTERS.','BACKUPS.','METAL.','NET','TWIST.','TEN','YOURS'}
 def caps(c,t):
     for i,ch in enumerate(CH):
         nx=CH[i+1][0][0] if i+1<len(CH) else END
@@ -115,11 +115,37 @@ def rain(c,t,n=70,a=.35,an=.25):
     g=np.random.default_rng(8);c.set_line_cap(C.LINE_CAP_ROUND)
     for i in range(n):
         q=(g.random()+t*(2.2+g.random()))%1;x=g.random()*1400-160;l=50+90*g.random();y=q*2300-200;c.set_line_width(1.5+2*g.random());c.set_source_rgba(.75,.86,1,a*g.random());c.move_to(x-q*an*900,y);c.line_to(x-q*an*900-l*an,y+l);c.stroke()
+def topim():
+    if 'top' not in _I:
+        q=cv2.imread('img/top.png',-1);q=cv2.resize(cv2.rotate(q,cv2.ROTATE_90_COUNTERCLOCKWISE),(236,236),interpolation=cv2.INTER_AREA).astype(np.float32);q[...,:3]*=q[...,3:]/255;q=np.ascontiguousarray(q.clip(0,255).astype(np.uint8));_I['top']=(C.ImageSurface.create_for_data(memoryview(q).cast('B'),C.FORMAT_ARGB32,236,236),q)
+def cockpit(c,t,gl):
+    """dark flight deck in front of the storm; the screens glitch"""
+    c.set_source_rgb(.060,.072,.098);c.move_to(0,1010);c.curve_to(300,930,780,930,1080,1010);c.line_to(1080,1920);c.line_to(0,1920);c.close_path();c.fill();c.set_source_rgb(.045,.052,.070);c.rectangle(0,0,1080,215);c.fill()
+    for x0,x1 in((-10,60),(500,520),(1020,1100)):
+        c.move_to(x0 if x0 else 0,200);c.line_to(x0+62,200);c.line_to(x1+45,1000);c.line_to(x1-25,1000);c.close_path();c.fill()
+    g=np.random.default_rng(2)
+    for j in range(4):
+        for i in range(13):on=g.random()<.45;c.rectangle(52+i*76,1620+j*66,52,34);c.set_source_rgb(*((.95,.70,.25) if on and g.random()<.5 else (.35,.75,.95) if on else (.12,.14,.18)));c.fill()
+    for i in range(3):
+        x,y,w,h=40+i*345,1030,310,300;c.save();c.rectangle(x-8,y-8,w+16,h+16);c.set_source_rgb(.10,.11,.14);c.fill();c.rectangle(x,y,w,h);c.clip();dx=14*math.sin(t*90+i) if gl else 0;c.translate(x+w/2+dx,y+h/2)
+        if gl and i==1:c.set_source_rgb(.02,.03,.05);c.paint()
+        elif i==0:
+            c.save();c.rotate(.10*math.sin(t*3));c.set_source_rgb(.10,.45,.90);c.rectangle(-300,-300,600,300);c.fill();c.set_source_rgb(.42,.26,.10);c.rectangle(-300,0,600,300);c.fill();c.set_source_rgb(1,1,1);c.set_line_width(5);c.move_to(-300,0);c.line_to(300,0);c.stroke()
+            for k in(-80,-40,40,80):c.move_to(-32,k);c.line_to(32,k);c.stroke()
+            c.restore();c.set_source_rgb(1,.85,.1);c.set_line_width(10);c.move_to(-95,0);c.line_to(-35,0);c.move_to(35,0);c.line_to(95,0);c.stroke()
+        elif i==1:
+            c.set_source_rgb(.02,.04,.07);c.paint();c.set_line_width(4)
+            for r in(45,90,135):c.arc(0,90,r,math.pi,2*math.pi);c.set_source_rgba(.3,.9,1,.8);c.stroke()
+            for r,an,cc in((70,-1.9,(1,.3,.2)),(100,-1.3,(1,.8,.1)),(85,-1.0,(.2,.9,.3))):c.arc(r*math.cos(an),90+r*math.sin(an),22,0,7);c.set_source_rgba(*cc,.85);c.fill()
+            c.set_source_rgb(1,1,1);c.move_to(0,70);c.line_to(-14,102);c.line_to(14,102);c.close_path();c.fill()
+        else:
+            c.set_source_rgb(.02,.04,.07);c.paint()
+            for k in range(4):v=.55+.25*math.sin(t*2+k)+(.3*math.sin(t*60+k) if gl else 0);c.rectangle(-120+k*65,110,40,-200*cl(v));c.set_source_rgb(*((.3,1,.5) if k<3 else (1,.75,.1)));c.fill()
+        c.restore()
 def mini(c,t,where,lab):
     """small plane seen from above: shows where the lightning is"""
     x,y=150,1120;c.arc(x,y,132,0,7);c.set_source_rgba(.01,.03,.08,.72);c.fill_preserve();c.set_line_width(5);c.set_source_rgba(1,1,1,.85);c.stroke()
-    if 'top' not in _I:
-        q=cv2.imread('img/top.png',-1);q=cv2.resize(cv2.rotate(q,cv2.ROTATE_90_COUNTERCLOCKWISE),(236,236),interpolation=cv2.INTER_AREA).astype(np.float32);q[...,:3]*=q[...,3:]/255;q=np.ascontiguousarray(q.clip(0,255).astype(np.uint8));_I['top']=(C.ImageSurface.create_for_data(memoryview(q).cast('B'),C.FORMAT_ARGB32,236,236),q)
+    topim()
     c.set_source_surface(_I['top'][0],x-118,y-118);c.paint();pu=1+.18*math.sin(t*14)
     if where=='ring':
         for i in range(7):
@@ -127,8 +153,10 @@ def mini(c,t,where,lab):
     else:dx,dy=dict(nose=(0,-109),wing=(-103,28),tail=(0,100))[where];dot(c,x+dx,y+dy,13*pu,t)
     ct_(c,lab,y+190,54,'FFD21F',x=x,st=.2,w=270)
 s_=lambda k:S[k][0]
-C1=wt('lightning','h1')+.28;C2=s_('a1')-.14;C3=wt('you','a1')-.10;C4=s_('s1')-.14;C5=wt('night','s1')-.10;C6=s_('s2')-.14;C7=wt('five','s2')-.14;C8=s_('s3')-.14;C9=wt('lights','s3')-.25;C10=s_('s4')-.14;C11=s_('t1')-.14;C12=wt('your','t1')-.14;C13=wt('planes','t1')-.14;C14=s_('f1')-.14;C15=s_('q1')-.14;C16=wt('window','q1')-.14;C17=VO-.02;CF=wt('flash','s1')-.05;CB=wt('bang','s3')-.05;CA=wt('aisle','q1')-.12;CN=wt('not','s4')-.10;CU=wt('runs','a1')-.1;CT=wt('tail','a1')-.12;CH_=wt('heat','s2')-.05
-CUT=[C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17];CUT=list(map(float,CUT));C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17=CUT;CF,CB,CA,CN,CU,CT,CH_=map(float,(CF,CB,CA,CN,CU,CT,CH_));HIT=(C1,CF,C5,CH_,CB,C12)
+g_=lambda k:s_(k)-.14;f_=lambda w,k,d=.12:wt(w,k)-d
+C1=wt('lightning','h1')+.28;C2=g_('a1');C3=f_('you','a1');C4=g_('s1');C5=f_('night','s1');C8=g_('s3');C9=f_('lights','s3',.25);C6=g_('s2');C7=f_('five','s2');F1=g_('fu');F2=f_('so','fu');K1=g_('co');K2=f_('so','co');C10=g_('s4');M1=g_('mo');M2=f_('so','mo');C11=g_('t1');C12=f_('your','t1');N9=g_('p1');C13=f_('triggered','p1',.3);C14=g_('f1');Y2=f_('maybe','f1');C15=g_('q1');C16=f_('window','q1');C17=VO-.02;CF=f_('flash','s1',.05);CB=f_('bang','s3',.05);CA=f_('aisle','q1');CN=f_('not','s4',.1);CU=f_('runs','a1',.1);CT=f_('tail','a1');CH_=f_('heat','s2',.05);CX=f_('fuel','fu',.0);CP_=f_('computers','co',.05)
+for _n in 'C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 F1 F2 K1 K2 M1 M2 N9 Y2 CF CB CA CN CU CT CH_ CX CP_'.split():globals()[_n]=float(globals()[_n])
+CUT=sorted([C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17,F1,F2,K1,K2,M1,M2,N9,Y2]);HIT=(C1,CF,C5,CH_,CB,C12,M2)
 def NOSE(x,y,s):return (x+(NX-.5)*W*s,y+(NY-.5)*W*s)
 NX,NY=.279,.470;TIP=(900,760)
 def seatim(c,x,y,w):
@@ -164,23 +192,13 @@ def frame(t):
             if z>0:
                 R_=250*back((t-C3)/.3);c.save();c.arc(540,960,R_,0,7);c.clip();seatim(c,540,1010,R_*3.3);c.restore();c.arc(540,960,R_,0,7);c.set_line_width(14);c.set_source_rgba(*hx('FFD21F'));c.stroke();ct_(c,'YOU ARE INSIDE',340,190,'FFD21F',k=back((t-C3)/.2),w=960)
         ov.append(o)
-    elif t<C6:     # 3: the flash
+    elif t<C8:     # 5: the flash
         if t<C5:
             I=env(t-CF,.15)*1.15 if t>CF else 0;a=zoom(cabin(t,I,sd=7),1.02+.05*(t-C4),500,820);ex=1.15;sh=10*math.exp(-(t-CF)*6) if t>CF else 1
         else:
             u=t-C5;I=env(u,.30);a=plate('low',1.15+.05*u,.5,.52,.15+1.9*I,1.);a=pl(a,'rear',560+u*12,980,1.25,.02*math.sin(t*5),1.0+1.1*I);a=bolt(a,(860,-30),(330,520),17 if u<.3 else 23,I,11,9);a=bolt(a,(330,520),(120,1500),18,I*.7,7,7);sh=12*math.exp(-u*5)+2;ov.append(lambda c:rain(c,t))
-        ov.append(lambda c:(num(c,t,C4,'3','') ,ct_(c,'THE FLASH' if t<C5 else 'NIGHT = DAY',360,170,'FFD21F',x=650,k=back((t-(CF if t<C5 else C5))/.2),w=760) if t>CF else 0,mini(c,t,'nose','NOSE')))
-    elif t<C8:     # 2: the heat
-        if t<C7:
-            u=t-CH_;I=env(u,.35) if u>0 else .0;a=plate('deep',1.2,.45+.02*(t-C6),.5,.15+1.2*I,1.1);sz=1.+.03*(t-C6);tx_=(430+.478*W*sz,1000-.040*H*sz);a=pl(a,'tip',430,1000,sz,0,1.0+.8*I);a=bolt(a,(980,-40),tx_,41+int(t*10)%3,I*1.3,15,9) if u>0 else a;sh=13*math.exp(-u*5) if u>0 else 1;a=a+np.exp(-((_xx-tx_[0])**2+(_yy-tx_[1])**2)/(2*(150)**2))[...,None]*np.float32([.9,1.3,2.2])*I
-            ov.append(lambda c:(debris(c,t,5,30,'FFC24A',1.4,a=.7*I) if 0 else None,num(c,t,C6,'2',''),ct_(c,'THE HEAT',360,190,'FF8A3C',x=650,k=back((t-CH_)/.2),w=760) if t>CH_ else 0,mini(c,t,'wing','WING TIP')))
-        else:
-            v=t-C7;a=plate('deep',1.1,.3,.5,.05,.45);R_=165;cx,cy=285,930;d=np.hypot(_xx-cx,_yy-cy);nn=cv2.warpAffine(_nz,cv2.getRotationMatrix2D((540,960),t*6,.5),(W,H),borderMode=cv2.BORDER_REFLECT);li=np.sqrt(np.clip(1-(d/R_)**2,0,1));m=np.clip((R_-d)/3,0,1)[...,None];su=(.45+.75*li*(.55+1.0*nn))[...,None]*np.float32([.16,.95,2.6]);a=a*(1-m)+su*m+(np.exp(-np.maximum(d-R_,0)/90)*.55)[...,None]*np.float32([.05,.42,1.2])*(1-m);g=eo((t-C7-.15)/1.0);a=bolt(a,(820,1090-560*g),(790,1090),50+int(t*11)%4,1.1,16,8)
-            def o(c):
-                for x,h,col,lab,tp in((285,0,'FF9A2B',"SUN'S SURFACE",'5,500°C'),(800,0,'7FE0FF','LIGHTNING','28,000°C')):ct_(c,lab,1195,66 if x<500 else 84,'FFFFFF',x=x,st=.18,w=470);ct_(c,tp,1300,96,col,x=x,st=.16,w=470)
-                ct_(c,'5X HOTTER',330,250,'FF8A3C',k=back((t-C7)/.2),w=960);ct_(c,'than the surface of the Sun',430,58,'FFFFFF',f='P',st=.2)
-            ov.append(o);sh=6*math.exp(-v*5)
-    elif t<C10:    # 1: the bang
+        ov.append(lambda c:(num(c,t,C4,'5','') ,ct_(c,'THE FLASH' if t<C5 else 'NIGHT = DAY',360,170,'FFD21F',x=650,k=back((t-(CF if t<C5 else C5))/.2),w=760) if t>CF else 0,mini(c,t,'nose','NOSE')))
+    elif t<C6:     # 4: the bang
         if t<C9:
             u=t-CB;I=env(u,.25) if u>0 else 0;a=plate('storm',1.3+.1*max(0,u),.50,.46,.12+1.3*I,1.1);a=pl(a,'p34',570,1010,1.45,.06*math.sin(t*31)*math.exp(-max(0,u)*3) if u>0 else 0,1.1+.9*I);q=NOSE(570,1010,1.45);a=bolt(a,(160,-40),q,61,I*1.2,13,9);sh=30*math.exp(-u*4)+3 if u>0 else 1
             def o(c):
@@ -188,11 +206,54 @@ def frame(t):
                 for i in range(4):
                     z=cl((u-i*.10)/.8)
                     if 0<z<1:c.set_line_width(70*(1-z)+4);c.set_source_rgba(.92,.97,1,.75*(1-z));c.arc(q[0],q[1],60+1200*eo(z),0,7);c.stroke()
-                num(c,t,C8,'1','');ct_(c,'THE BANG',360,200,'FF5A2B',x=650,k=back(u/.2),w=760) if u>0 else None;mini(c,t,'tail','TAIL')
+                num(c,t,C8,'4','');ct_(c,'THE BANG',360,200,'FF5A2B',x=650,k=back(u/.2),w=760) if u>0 else None;mini(c,t,'tail','TAIL')
             ov.append(o)
         else:
-            u=t-C9;on=(u>.14 and int(u*13)%3!=0 and u<.75) or .95<u<1.02 or u>1.12;a=zoom(im('cab') if on else im('cabd')*1.9,1.05+.04*u,500,820,w1(37,4),w1(29,4));m=mask('cabf');a=a if on else a+.02;ex=1.15;sh=5;ov.append(lambda c:(num(c,t,C8,'1',''),ct_(c,'LIGHTS FLICKER',360,170,'FFD21F' if on else 'FFFFFF',x=650,k=back(u/.2),w=760),mini(c,t,'tail','TAIL')))
-    elif t<C11:    # the metal tube protects you
+            u=t-C9;on=(u>.14 and int(u*13)%3!=0 and u<.75) or .95<u<1.02 or u>1.12;a=zoom(im('cab') if on else im('cabd')*1.9,1.05+.04*u,500,820,w1(37,4),w1(29,4));m=mask('cabf');a=a if on else a+.02;ex=1.15;sh=5;ov.append(lambda c:(num(c,t,C8,'4',''),ct_(c,'LIGHTS FLICKER',360,170,'FFD21F' if on else 'FFFFFF',x=650,k=back(u/.2),w=760),mini(c,t,'tail','TAIL')))
+    elif t<F1:     # 3: the heat
+        if t<C7:
+            u=t-CH_;I=env(u,.35) if u>0 else .0;a=plate('deep',1.2,.45+.02*(t-C6),.5,.15+1.2*I,1.1);sz=1.+.03*(t-C6);tx_=(430+.478*W*sz,1000-.040*H*sz);a=pl(a,'tip',430,1000,sz,0,1.0+.8*I);a=bolt(a,(980,-40),tx_,41+int(t*10)%3,I*1.3,15,9) if u>0 else a;sh=13*math.exp(-u*5) if u>0 else 1;a=a+np.exp(-((_xx-tx_[0])**2+(_yy-tx_[1])**2)/(2*(150)**2))[...,None]*np.float32([.9,1.3,2.2])*I
+            ov.append(lambda c:(debris(c,t,5,30,'FFC24A',1.4,a=.7*I) if 0 else None,num(c,t,C6,'3',''),ct_(c,'THE HEAT',360,190,'FF8A3C',x=650,k=back((t-CH_)/.2),w=760) if t>CH_ else 0,mini(c,t,'wing','WING TIP')))
+        else:
+            v=t-C7;a=plate('deep',1.1,.3,.5,.05,.45);R_=165;cx,cy=285,930;d=np.hypot(_xx-cx,_yy-cy);nn=cv2.warpAffine(_nz,cv2.getRotationMatrix2D((540,960),t*6,.5),(W,H),borderMode=cv2.BORDER_REFLECT);li=np.sqrt(np.clip(1-(d/R_)**2,0,1));m=np.clip((R_-d)/3,0,1)[...,None];su=(.45+.75*li*(.55+1.0*nn))[...,None]*np.float32([.16,.95,2.6]);a=a*(1-m)+su*m+(np.exp(-np.maximum(d-R_,0)/90)*.55)[...,None]*np.float32([.05,.42,1.2])*(1-m);g=eo((t-C7-.15)/1.0);a=bolt(a,(820,1090-560*g),(790,1090),50+int(t*11)%4,1.1,16,8)
+            def o(c):
+                for x,h,col,lab,tp in((285,0,'FF9A2B',"SUN'S SURFACE",'5,500°C'),(800,0,'7FE0FF','LIGHTNING','28,000°C')):ct_(c,lab,1195,66 if x<500 else 84,'FFFFFF',x=x,st=.18,w=470);ct_(c,tp,1300,96,col,x=x,st=.16,w=470)
+                ct_(c,'5X HOTTER',330,250,'FF8A3C',k=back((t-C7)/.2),w=960);ct_(c,'than the surface of the Sun',430,58,'FFFFFF',f='P',st=.2)
+            ov.append(o);sh=6*math.exp(-v*5)
+    elif t<K1:     # 2: the fuel in the wings
+        if t<F2:       # x-ray from above
+            u=t-F1;a=plate('deep',1.15+.03*u,.5,.5,.12,.55);a=pl(a,'topb',540,960,1.25,.02*math.sin(t*2),.55);Z=lambda x,y:(540+(x-.5)*W*1.25,960+(y-.5)*W*1.25);fw=wt('fuel','fu')-.1;k=cl((t-fw)/.3);ti=Z(.085,.62);I=env(t-fw-.2,.5) if t>fw+.2 else 0;a=bolt(a,(40,330),ti,141+int(t*10)%3,I*1.1,12,8);sh=9*math.exp(-u*5)
+            def o(c):
+                for sd in(1,-1):
+                    P=[Z(.5+sd*x,y) for x,y in((.065,.425),(.20,.500),(.395,.600),(.395,.622),(.20,.560),(.065,.540))];c.move_to(*P[0]);[c.line_to(*p) for p in P[1:]];c.close_path();c.set_source_rgba(1,.55,.08,k*(.72+.18*math.sin(t*9)));c.fill_preserve();c.set_line_width(7);c.set_line_join(C.LINE_JOIN_ROUND);c.set_source_rgba(1,.88,.35,k);c.stroke()
+                num(c,t,F1,'2','');tag(c,t,fw,650,360,'THE FUEL','FFB02E',190,760);tag(c,t,wt('inside','fu')-.1,540,520,'INSIDE THE WINGS','FFFFFF',110,900);mini(c,t,'wing','WING')
+        else:          # cut through the wing skin
+            u=t-F2;a=plate('deep',1.5,.4,.45,.2,.6);w_=(_yy>900)&(_yy<1010);f_=_yy>=1010;a=np.where(w_[...,None],(.50+.30*_ic+.25*np.exp(-((_yy-915)/14)**2))[...,None]*np.float32([1.05,1.,.95]),a);wv=1060+10*np.sin(_xx/70+t*5)+6*np.sin(_xx/31-t*7);a=np.where((f_&(_yy<1385))[...,None],np.where((_yy>wv)[...,None],(np.clip(1.25-(_yy-1060)/420,.35,1.3)*(.85+.25*_nz))[...,None]*np.float32([.03,.42,1.25]),np.float32([.05,.04,.035])),a);a=np.where((_yy>=1385)[...,None],np.float32([.05,.045,.04]),a)
+            I=env(u%.62,.45);x=540+60*math.sin(int(t/.62)*2.3);a=bolt(a,(760,520),(x,900),151+int(t*10)%4,I*1.2,16,8)
+            for sd in(1,-1):a=bolt(a,(x,898),(540+sd*560,895),161+int(t*16)%5,.8,7,3,r=.035)
+            sh=6*math.exp(-u*5)+2;tb=wt('burn','fu')-.2
+            def o(c):num(c,t,F1,'2','');tag(c,t,F2,650,360,'EXTRA THICK','FFD21F',170,760);tag(c,t,tb,540,500,'SHOULD NOT BURN THROUGH','7CFF8A',100,960);ct_(c,'WING SKIN',985,70,'FFFFFF',x=800,st=.2);ct_(c,'FUEL',1250,130,'FFFFFF',x=800,st=.16);mini(c,t,'wing','WING')
+        ov.append(o)
+    elif t<C10:    # 1: the computers
+        if t<K2:
+            u=t-K1;kf=wt('computers','co')-.1;I=env(t-kf,.12) if t>kf else .05;a=plate('storm',1.5,.5,.52,.1+1.1*I,1.1);a=bolt(a,(720,300),(430,860),171,I,10,7);sh=12*math.exp(-(t-kf)*6)+1 if t>kf else 1;gl=t>kf and u%.36<.10
+            def o(c):cockpit(c,t,gl);num(c,t,K1,'1','');tag(c,t,kf,650,360,'COMPUTERS','7FE0FF',180,760)
+        else:
+            u=t-K2;a=plate('deep',1.4,.6,.4,.06,.35);y=930;sh=5*math.exp(-u*5);kb=wt('backups','co')-.15;yy=(_yy-y)
+            for q in(-1,1):a=a+0
+            m=(abs(yy)<125);br=.5+.5*np.sin((_xx+yy*1.2)/9.)*np.sin((_xx-yy*1.2)/9.);a=np.where(m[...,None],((.25+.75*np.sqrt(np.clip(1-(yy/125)**2,0,1)))*(.35+.55*br))[...,None]*np.float32([.95,.98,1.]),a);co_=m&(_xx>420)&(_xx<1080)&(abs(yy)<82);a=np.where(co_[...,None],np.float32([.05,.045,.045]),a)
+            for i,cc in enumerate(([.1,.25,1.1],[.15,.9,.2],[1.1,.45,.1])):
+                v_=yy-(-50+i*50);a=np.where((m&(_xx>420)&(abs(v_)<20))[...,None],(.3+.8*np.sqrt(np.clip(1-(v_/20)**2,0,1)))[...,None]*np.float32(cc),a)
+            a=bolt(a,(60,480),(150,y-125),181+int(t*10)%3,env(u,.6),13,7)
+            for sg in(-1,1):a=bolt(a,(150,y-125) if sg<0 else (20,y+122),(1080,y+sg*122),191+int(t*16)%5+sg,.8,7,3,r=.03)
+            def o(c):
+                num(c,t,K1,'1','');ct_(c,'SHIELDED WIRES',360,160,'FFD21F',x=650,k=back(u/.2),w=760);ct_(c,'METAL SHIELD',y-170,66,'FFFFFF',x=700,st=.2)
+                if t>kb:
+                    for i in range(3):k=back((t-kb-i*.12)/.2) if t>kb+i*.12+.005 else .001;k=max(k,.001);x=450+i*210;c.save();c.translate(x,1205);c.scale(k,k);c.arc(0,0,58,0,7);c.set_source_rgba(.05,.45,.18,.95);c.fill_preserve();c.set_line_width(8);c.set_source_rgb(.49,1,.54);c.stroke();c.set_line_width(15);c.set_line_cap(C.LINE_CAP_ROUND);c.set_source_rgb(1,1,1);c.move_to(-24,2);c.line_to(-6,22);c.line_to(27,-20);c.stroke();c.restore()
+                    tag(c,t,kb,540,510,'PLUS BACKUPS','7CFF8A',120)
+                mini(c,t,'nose','NOSE')
+        ov.append(o)
+    elif t<M1:     # the metal tube protects you
         u=t-C10;a=plate('deep',1.2+.03*u,.5,.45,.10,.6);cx,cy,R_=560,960,345;d=np.hypot(_xx-cx,_yy-cy);ins=np.clip((R_-d)/2,0,1)[...,None];a=a*(1-ins)+ins*(np.float32([.20,.17,.15])*(1.25-.8*(d/R_)[...,None]))
         ring=np.clip((R_+26-d)/2,0,1)*np.clip((d-R_+14)/2,0,1);an_=np.arctan2(_yy-cy,_xx-cx);a=a*(1-ring[...,None])+ring[...,None]*(.45+.40*np.cos(an_*2+1.2))[...,None]*np.float32([1.1,1.0,.92])
         pt=lambda g,r=R_+10:(cx+math.cos(g)*r,cy+math.sin(g)*r);a0=-2.3;I=env(u,.55);a=bolt(a,(90,330),pt(a0),71+int(t*9)%3,I*1.1,13,6);pr=eo(u/.9)
@@ -206,10 +267,22 @@ def frame(t):
             c.save();c.arc(cx,cy,R_-16,0,7);c.clip();seatim(c,cx,cy+120,960);c.restore()
             ct_(c,'AROUND YOU',330,210,'7CFF8A',k=back(u/.2),w=960);tag(c,t,CN,540,500,'NOT THROUGH YOU','FFFFFF',118,960);mini(c,t,'ring','THE SKIN')
         ov.append(o)
+    elif t<C11:    # new planes: a hidden metal net
+        if t<M2:u=t-M1;a=plate('day',1.25+.03*u,.45,.52,0);a=pl(a,'dayp',560-u*16,1000,1.35,.02*math.sin(t*2),1.15);sh=5*math.exp(-u*5);ov.append(lambda c:(ct_(c,'NEW PLANES',320,210,'FFFFFF',k=back(u/.2),w=940),tag(c,t,wt('not','mo')-.15,540,500,'NOT MADE OF METAL?','FFD21F',150,960)))
+        else:
+            u=t-M2;g=eo(u/1.1);a=plate('deep',1.3,.5,.5,.1,.45);sk=_yy>620;dp=np.maximum(_yy-420,20)/900.;X_=(_xx-540)/dp;Y_=900/dp;gx=np.abs((X_/46)%1-.5)*46*dp;gy=np.abs((Y_/46)%1-.5)*46*dp*dp;ln=np.clip(3.2*dp+.6-np.minimum(gx,gy),0,1);weave=(.5+.5*np.sign(np.sin(X_/7)*np.sin(Y_/7)))*.03;b_=(.035+weave)[...,None]*np.float32([1.1,1,.95]);hx_,hy_=540,960;d=np.hypot((_xx-hx_)*1.,(_yy-hy_)*1.5);wave=np.exp(-d/(160+620*g))*(.7+.5*np.sin(d/42-t*20));cu=ln[...,None]*(np.float32([.10,.34,.80])*(.45+.5*cl(u/.5))+wave[...,None]*np.float32([3.2,2.2,1.5])*g);a=np.where(sk[...,None],(b_+cu)*(1-.55*np.clip((_yy-1250)/120,0,1))[...,None],a);a=bolt(a,(820,330),(hx_,hy_),201+int(t*10)%4,env(u,.6)*1.1,14,8);sh=8*math.exp(-u*5)
+            ov.append(lambda c:(ct_(c,'HIDDEN METAL NET',330,200,'FFD21F',k=back(u/.2),w=960),tag(c,t,M2+.55,540,480,'INSIDE THE SKIN','FFFFFF',100)))
     elif t<C14:    # twist: the plane starts it
         if t<C12:u=t-C11;a=plate('storm',1.15,.45,.5,.10,1.);a=pl(a,'rear',lp(430,560,u/.9),1000,lp(1.0,1.1,u),0,1.2);sh=12*math.exp(-u*5);ov+=[lambda c:rain(c,t),lambda c:ct_(c,'THE TWIST',360,240,'FF5A2B',k=back(u/.2),w=960)]
-        elif t<C13:
+        elif t<N9:
             u=t-C12;g=eo((u-.15)/.55);I=max(.35*(u>.15),env(u-.7,.5) if u>.7 else 0);a=plate('storm',1.3+.06*u,.55,.5,.1+1.1*I,1.1);px,py,s=570,1010,1.45;a=pl(a,'p34',px,py,s,.01*w1(8,1),1.15+.7*I);q=NOSE(px,py,s);q2=(px+.19*W*s,py+.07*W*s);a=bolt(a,q,(40,250),101+int(t*12)%2,.5+I,11,10,prog=g);a=bolt(a,q2,(1040,1900),111+int(t*12)%2,.5+I,11,10,prog=g);sh=3+(16*math.exp(-(u-.7)*6) if u>.7 else 0);ov+=[lambda c:rain(c,t),lambda c:(ct_(c,'YOUR PLANE',300,190,'FFFFFF',k=back(u/.2),w=900),tag(c,t,wt('started','t1')-.15,540,490,'MAY START IT!','FFD21F',180,960))]
+        elif t<C13:
+            u=t-N9;a=plate('low',1.2+.03*u,.5,.5,.25,.7);sh=5*math.exp(-u*5);topim()
+            def o(c):
+                ct_(c,'9 IN 10',340,290,'FFD21F',k=back(u/.2),w=900);ct_(c,'STRIKES',500,120,'FFFFFF')
+                for i in range(10):
+                    x,y=150+(i%5)*195,760+(i//5)*300;k=back((u-.08-i*.06)/.18) if u>.08+i*.06 else 0;k=max(k,.001);c.save();c.translate(x,y);c.scale(k*.72,k*.72);c.arc(0,0,128,0,7);c.set_source_rgba(*((1,.78,.08,.95) if i<9 else (.10,.14,.22,.9)));c.fill_preserve();c.set_line_width(7);c.set_source_rgba(1,1,1,.9);c.stroke();c.set_source_surface(_I['top'][0],-118,-118);c.paint();c.restore()
+            ov.append(o)
         else:
             u=t-C13;g=eo((u-.35)/.6);a=plate('deep',1.15,.5,.5,.08+.5*(u>.95)*env(u-.95,.2),.8);s=.84;y=980;x0,x1=540-W*s*.457,540+W*s*.457;a=pl(a,'side',540,y,s,-.03,1.25);I=.7+.6*env(u-.95,.2);a=bolt(a,(x0+4,y+26),(260,590),121+int(t*12)%2,I,10,8,prog=g) if u>.35 else a;a=bolt(a,(x1-4,y-56),(850,1380),131+int(t*12)%2,I,10,8,prog=g) if u>.35 else a;sh=2+(12*math.exp(-(u-.95)*6) if u>.95 else 0)
             def o(c):
@@ -217,6 +290,8 @@ def frame(t):
                     for y_,ch,col in((590+22*math.sin(i*2.1),'+','FF8A3C'),(1350+20*math.sin(i*1.7),'–','7FE0FF')):ct_(c,ch,y_,170,col,x=130+i*164,k=(1+.10*math.sin(t*9+i))*back((u-i*.04)/.2),st=.12)
                 ct_(c,'CHARGED CLOUD',330,170,'FF8A3C',w=900,k=back(u/.2));tag(c,t,C13+.9,540,470,'PLANE SETS IT OFF','FFFFFF',100,900)
             ov.append(o)
+    elif Y2<=t<C15:
+        u=t-Y2;a=zoom(im('aisle')*1.25,1.04+.04*u,520,800);ex=1.15;sh=6*math.exp(-u*5);ov.append(lambda c:ct_(c,'MAYBE YOURS?',360,230,'FFD21F',k=back(u/.2),w=960))
     elif t<C15:    # once a year
         u=t-C14;a=plate('day',1.1+.03*u,.5,.50,0);a=pl(a,'dayp',540+u*30,1010-u*12,1.20,-.03,1.15);sh=5*math.exp(-u*5)
         def o(c):
