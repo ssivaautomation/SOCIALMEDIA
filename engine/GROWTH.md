@@ -74,6 +74,7 @@ Read from YouTube itself: exact upload time, views and length. 145 Shorts found 
 | 2027-01-01 | (Chrome not connected, so nothing typed: used the 30 December suggestions) | Part 5 uses: short horror story (main), scary story part 5 |
 | 2027-01-01 | (Chrome not connected, so nothing typed) | W03 uses: what happens if you fall from space (main), space facts, what if |
 | 2027-01-02 | (Chrome not connected, so nothing typed: used the 30 December suggestions) | Part 6 uses: short horror film (main), scary story part 6, plot twist |
+| 2027-01-02 | (Chrome not connected, so nothing typed) | W04 uses: what happens if lightning hits your plane (main), lightning, aviation |
 
 TikTok baseline, 22 to 28 December 2026 (TikTok Studio): 500 video views, 5 profile views, 0 shares. For You 98.6%, profile 1.4%, Search 0%. No search queries yet. Creative Center, United States, last 7 days: #christmaseve, #christmashaul, #clinteastwood. None fits us.
 
@@ -126,3 +127,4 @@ Early signs (small numbers, test again):
 - 2027-01-01 (part 5). Rising: curiosity and mystery openings 34.8% to 44.8% did well, the top kind; story teases 27% to 32.7% (virlo.ai, snapshot of 21 December 2026, its own score). A search found nothing newer that is reliable. Horror and hashtags: no reliable data this week. We use: one impossible sentence first ("I'm in the bedroom", from a wife who is at work), then her voice in two places.
 - 2027-01-01 (W03). One search for this week's space, science and "what if" trends on TikTok: no reliable data. Newest reliable sign stays curiosity hooks (virlo.ai, 21 to 28 December 2026). We use: the question over her face on frame one, a height countdown, and a last question with two answers (yes or never).
 - 2027-01-02 (part 6). One search for this week's horror and story trends: no reliable data. Newest reliable sign stays curiosity hooks (virlo.ai, 21 to 28 December 2026). We use: one impossible sentence that works alone ("One of us is not human") and a last question with two answers (left or right).
+- 2027-01-02 (W04). One search for this week's plane, storm and "what if" trends on TikTok: no reliable data. Newest reliable sign stays curiosity hooks (virlo.ai, 21 to 28 December 2026). We use: flying, which Australians meet in daily life, the full question on frame one, and a last question with two easy answers (window or aisle).
